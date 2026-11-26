@@ -7,9 +7,11 @@ local.properties
 .DS_Store
 
 # Signing material never belongs in the repository
+keystore/
 keystore.properties
 *.jks
 *.keystore
+*.b64
 
 # Local engine binaries are downloaded by the user
 app/src/main/jniLibs/*/*.so

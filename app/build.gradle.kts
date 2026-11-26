@@ -7,18 +7,23 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// Single source of truth: the repository root version.txt
-val versionName = rootProject.file("version.txt").readText().trim()
-val versionParts = versionName.split(".").mapNotNull { it.toIntOrNull() }
-val versionCode = versionParts.take(3).fold(0) { acc, part -> acc * 100 + part.coerceIn(0, 99) }
+// Single source of truth: the repository root version.txt. The names are suffixed because inside
+// defaultConfig { } the receiver's own versionName/versionCode properties would shadow them.
+val appVersionName = rootProject.file("version.txt").readText().trim()
+val versionParts = appVersionName.split(".").mapNotNull { it.toIntOrNull() }
+val appVersionCode = versionParts.take(3).fold(0) { acc, part -> acc * 100 + part.coerceIn(0, 99) }
 
 // Release signing comes from keystore.properties (local) or environment variables (CI).
 val keystoreProps = Properties().apply {
     rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
 fun signingValue(key: String, env: String) = System.getenv(env) ?: keystoreProps.getProperty(key)
-val storePath = signingValue("storeFile", "KEYSTORE_PATH")
-val storePassword = signingValue("storePassword", "KEYSTORE_PASSWORD")
+// Paths are relative to the repository root, not to app/, so a local keystore.properties can point
+// at a keystore kept outside the module.
+val storeFileResolved = signingValue("storeFile", "KEYSTORE_PATH")
+    ?.let { rootProject.file(it) }
+    ?.takeIf { it.exists() }
+val storePasswordValue = signingValue("storePassword", "KEYSTORE_PASSWORD")
 val keyAliasValue = signingValue("keyAlias", "KEY_ALIAS")
 val keyPasswordValue = signingValue("keyPassword", "KEY_PASSWORD")
 
@@ -30,16 +35,16 @@ android {
         applicationId = "com.piboh.chessbot"
         minSdk = 26
         targetSdk = 35
-        this.versionCode = versionCode
-        this.versionName = versionName
+        this.versionCode = appVersionCode
+        this.versionName = appVersionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
-        if (storePath != null && file(storePath).exists()) {
+        if (storeFileResolved != null) {
             create("release") {
-                storeFile = file(storePath)
-                this.storePassword = storePassword
+                storeFile = storeFileResolved
+                storePassword = storePasswordValue
                 this.keyAlias = keyAliasValue
                 this.keyPassword = keyPasswordValue
             }
