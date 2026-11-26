@@ -55,6 +55,7 @@
     <string name="settings_engine_note">Положи UCI-бинарник в jniLibs с именем libstockfish.so, чтобы использовать полный движок. Встроенный движок работает всегда.</string>
     <string name="settings_permissions">Разрешения</string>
     <string name="settings_open_accessibility">Служба управления касаниями</string>
+    <string name="settings_accessibility_help">Включите ChessBOT на открывшейся странице и вернитесь. Android показывает предупреждение для каждой службы специальных возможностей.</string>
     <string name="settings_open_overlay">Поверх других приложений</string>
 
     <string name="activation_title">Активация</string>
@@ -87,4 +88,14 @@
     <string name="updates_install">Установить загрузку</string>
     <string name="updates_downloading">Загрузка %1$d%%</string>
     <string name="updates_error">Не удалось проверить обновления.</string>
+    <string name="engine_api">ИИ-движок (API)</string>
+    <string name="engine_api_url">URL эндпоинта</string>
+    <string name="engine_api_model">Модель</string>
+    <string name="engine_api_key">Ключ API</string>
+    <string name="engine_api_note">Эндпоинт, совместимый с chat completions OpenAI. Локальный сервер (Ollama, LM Studio) или облако: позиция отправляется только на этот URL и только в этом режиме.</string>
+    <string name="engine_binary_url">Ссылка на бинарник</string>
+    <string name="engine_binary_download">Скачать и использовать</string>
+    <string name="engine_binary_working">Загрузка…</string>
+    <string name="engine_binary_ready">Бинарник готов</string>
+    <string name="engine_binary_failed">Ошибка загрузки</string>
 </resources>

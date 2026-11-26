@@ -11,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
@@ -92,27 +93,42 @@ class UpdateManager(private val context: Context) {
         runCatching { context.startActivity(intent) }
     }
 
+    /**
+     * The releases list, not `/releases/latest`: that endpoint skips prereleases, which is every
+     * build this repository publishes today.
+     */
     private fun fetchLatest(): UpdateInfo? {
-        val connection = open("https://api.github.com/repos/PiBOH/chessbot/releases/latest")
+        val connection = open("https://api.github.com/repos/PiBOH/chessbot/releases?per_page=20")
         val body = connection.inputStream.bufferedReader().use { it.readText() }
-        val json = JSONObject(body)
-        val version = json.optString("tag_name").removePrefix("v")
-        if (!isNewer(version, BuildConfig.VERSION_NAME)) return null
+        val releases = JSONArray(body)
+        for (index in 0 until releases.length()) {
+            val json = releases.getJSONObject(index)
+            if (json.optBoolean("draft")) continue
+            val version = json.optString("tag_name").removePrefix("v")
+            if (version.isEmpty() || !isNewer(version, BuildConfig.VERSION_NAME)) continue
+            val asset = apkAsset(json.optJSONArray("assets")) ?: continue
+            return UpdateInfo(
+                version = version,
+                notes = json.optString("body"),
+                apkUrl = asset.optString("browser_download_url"),
+                size = asset.optLong("size"),
+            )
+        }
+        return null
+    }
 
-        val assets = json.optJSONArray("assets") ?: return null
+    /** The signed asset when the release has one, the debug fallback otherwise. */
+    private fun apkAsset(assets: JSONArray?): JSONObject? {
+        if (assets == null) return null
+        var fallback: JSONObject? = null
         for (index in 0 until assets.length()) {
             val asset = assets.getJSONObject(index)
             val name = asset.optString("name")
-            if (name.endsWith(".apk")) {
-                return UpdateInfo(
-                    version = version,
-                    notes = json.optString("body"),
-                    apkUrl = asset.optString("browser_download_url"),
-                    size = asset.optLong("size"),
-                )
-            }
+            if (!name.endsWith(".apk", ignoreCase = true)) continue
+            if (!name.contains("debug", ignoreCase = true)) return asset
+            if (fallback == null) fallback = asset
         }
-        return null
+        return fallback
     }
 
     private fun open(url: String): HttpURLConnection =
@@ -125,14 +141,25 @@ class UpdateManager(private val context: Context) {
 
     companion object {
         fun isNewer(candidate: String, current: String): Boolean {
-            val left = candidate.split(".").map { it.toIntOrNull() ?: 0 }
-            val right = current.split(".").map { it.toIntOrNull() ?: 0 }
+            val left = numbers(candidate)
+            val right = numbers(current)
             for (index in 0 until maxOf(left.size, right.size)) {
                 val a = left.getOrElse(index) { 0 }
                 val b = right.getOrElse(index) { 0 }
                 if (a != b) return a > b
             }
-            return false
+            // Same core: stable > rc > beta > nightly.
+            return channel(candidate) > channel(current)
+        }
+
+        private fun numbers(version: String): List<Int> =
+            version.substringBefore('-').split(".").map { it.toIntOrNull() ?: 0 }
+
+        private fun channel(version: String): Int = when {
+            !version.contains('-') -> 4
+            version.substringAfter('-').startsWith("rc") -> 3
+            version.substringAfter('-').startsWith("beta") -> 2
+            else -> 1
         }
     }
 }

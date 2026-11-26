@@ -21,7 +21,7 @@ import com.piboh.chessbot.BuildConfig
 import com.piboh.chessbot.R
 
 @Composable
-fun AboutScreen(onOpenRepository: () -> Unit, onBack: () -> Unit) {
+fun AboutScreen(onOpenRepository: () -> Unit, onOpenLicense: () -> Unit, onBack: () -> Unit) {
     ScreenScaffold(stringResource(R.string.about_title), onBack) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Image(
@@ -55,7 +55,7 @@ fun AboutScreen(onOpenRepository: () -> Unit, onBack: () -> Unit) {
             ActionRow(
                 title = stringResource(R.string.about_license),
                 value = "MIT",
-                onClick = onOpenRepository,
+                onClick = onOpenLicense,
             )
             RowDivider()
             ActionRow(

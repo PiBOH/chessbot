@@ -55,6 +55,7 @@
     <string name="settings_engine_note">Umieść plik binarny UCI w jniLibs jako libstockfish.so, aby użyć pełnego silnika. Silnik wbudowany działa zawsze.</string>
     <string name="settings_permissions">Uprawnienia</string>
     <string name="settings_open_accessibility">Usługa sterowania dotykiem</string>
+    <string name="settings_accessibility_help">Włącz ChessBOT na otwartej stronie i wróć tutaj. Android pokazuje ostrzeżenie dla każdej usługi ułatwień dostępu.</string>
     <string name="settings_open_overlay">Wyświetlaj nad innymi aplikacjami</string>
 
     <string name="activation_title">Aktywacja</string>
@@ -87,4 +88,14 @@
     <string name="updates_install">Zainstaluj pobrane</string>
     <string name="updates_downloading">Pobieranie %1$d%%</string>
     <string name="updates_error">Nie udało się sprawdzić aktualizacji.</string>
+    <string name="engine_api">Silnik AI (API)</string>
+    <string name="engine_api_url">Adres endpointu</string>
+    <string name="engine_api_model">Model</string>
+    <string name="engine_api_key">Klucz API</string>
+    <string name="engine_api_note">Endpoint zgodny z chat completions OpenAI. Serwer lokalny (Ollama, LM Studio) lub chmura: pozycja jest wysyłana tylko na ten adres i tylko w tym trybie.</string>
+    <string name="engine_binary_url">Link do pliku binarnego</string>
+    <string name="engine_binary_download">Pobierz i używaj</string>
+    <string name="engine_binary_working">Pobieranie…</string>
+    <string name="engine_binary_ready">Plik gotowy</string>
+    <string name="engine_binary_failed">Pobieranie nie powiodło się</string>
 </resources>

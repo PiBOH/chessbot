@@ -4,6 +4,82 @@ Technical tracking for development builds. Keep entries short: what changed and 
 
 ## [Unreleased]
 
+## [0.2.0-nightly] - 2026-11-26
+
+### Engine
+
+- `EngineConfig` + `Settings` fields (`engineMode`, `binaryUrl`, `apiUrl`, `apiModel`, `apiKey`) select
+  built-in, local UCI or API. `EngineController.downloadBinary` fetches a UCI binary into
+  `filesDir/engine/stockfish` and marks it executable; failures keep the previous engine.
+- `ApiEngine` speaks OpenAI-compatible chat completions, validates the returned move against
+  `Position.legalMoves()` and returns null when it is unusable, so the controller falls back to the
+  built-in engine. The API key is plain DataStore (private app storage) and is never logged.
+- `res/xml/network_security_config.xml` allows cleartext only for loopback/emulator AI servers; remote
+  endpoints must use HTTPS.
+
+### UI
+
+- `ChessBotTheme` provides `LocalContentColor = TextPrimary`: `MaterialTheme` does not set a content
+  colour, so every `Text` without an explicit colour was black on the dark background.
+- `ui/Glass.kt` draws the liquid glass reference directly (backdrop sheen, bevel rim, cool/warm edge
+  fringe, lift shadow) instead of a flat white overlay. `App.kt` uses a neutral studio gradient; no
+  tint colour is invented.
+- `OverlayService` drops `FLAG_BLUR_BEHIND`/`blurBehindRadius` from the bar window: the system blur
+  made the captured game unreadable and added blurred frames to board recognition.
+
+### Analysis
+
+- `core/MoveLink`: the side to move is inferred by finding the legal move of the previous board that
+  produces the new placement. Unreachable boards wait six frames instead of three, so a piece caught
+  mid-drag cannot flip the turn. `MoveLinkTest` covers the White/Black links and the first-board guess.
+- First board: White when it is the standard start position, otherwise the player's colour (a session
+  started mid-game expects help on the player's turn).
+- `AnalysisCoordinator`: `FallbackEngine.analyse` is a blocking search, so it now runs in
+  `Dispatchers.Default`; it used to freeze the main thread for up to 900 ms per move.
+- A dropped accessibility drag is replayed after 2.5 s, twice at most, while the board is unchanged.
+- The hint is cleared when a new candidate board appears and whenever it is the opponent's turn, so the
+  arrow is not captured by MediaProjection and classified as a piece.
+
+### Turn, updates and activation
+
+- `BoardRecognizer` reads the squares in screen order and derives the orientation from the colour
+  majority on the bottom two rows: the player's pieces are always at the bottom. The `playerColor`
+  setting is now only the tie-break hint, and `AnalysisCoordinator` uses `geometry.flipped` for
+  `ourTurn`.
+- `UpdateManager.fetchLatest` reads `/releases?per_page=20` instead of `/releases/latest`, which omits
+  prereleases and returned 404 with only nightlies published. `isNewer` compares the numeric core and
+  then the channel (stable > rc > beta > nightly). Debug assets are skipped when a signed one exists.
+- `MainActivity`: the capture status row requests the MediaProjection consent; the projection result
+  opens the overlay settings when that permission is still missing, and `ON_RESUME` starts the overlay
+  again once it is granted. `onNewIntent` accepts `EXTRA_START_MATCH`.
+- `StartMatchActivity` is a no-UI trampoline plus a `res/xml/shortcuts.xml` launcher shortcut. Android
+  gives no API to take over the Recents button: the shortcut can be bound to a custom key with a
+  remapper, and the assistant role still covers the Home long-press.
+
+### Permissions
+
+- The MIT text ships in `res/raw/license.txt` and `ui/LicenseScreen` shows it behind `Screen.License`;
+  the About row no longer leaves the app for the license.
+- `accessibilityIntent` resolves `android.settings.ACCESSIBILITY_DETAILS_SETTINGS` with
+  `Intent.EXTRA_COMPONENT_NAME` (the hidden system action the Settings app reads) and falls back to the
+  accessibility list when the OEM Settings app does not handle it; the game settings row carries a
+  one-line explanation of the warning.
+
+### Capture and release
+
+- `ScreenCaptureService` sizes the virtual display from `maximumWindowMetrics` (or `getRealMetrics`
+  below API 30) instead of `resources.displayMetrics`, which excludes insets.
+- `Auto Release` defaults to `release`; the debug APK is built and published only when the keystore is
+  missing/invalid or `assembleRelease` cannot sign. `build_release` returns instead of exiting so the
+  fallback can run.
+
+### Known limits
+
+- Piece classification is unchanged and still heuristic; it needs calibration against real boards on a
+  device. The turn fix does not repair misread pieces.
+- Starting a session mid-game with the opponent to move still assumes the player is to move until the
+  first accepted move arrives.
+
 ## [0.1.0-nightly] - 2026-11-26
 
 ### Build
@@ -20,6 +96,7 @@ Technical tracking for development builds. Keep entries short: what changed and 
   signing/version fields, so `assembleRelease` produces a signed APK with the right version.
 - `gradlew` is executable in the repository again; the release workflow failed with
   `./gradlew: Permission denied`.
+
 
 ### Vision
 

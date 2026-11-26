@@ -1,5 +1,6 @@
 package com.piboh.chessbot.ui
 
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -20,7 +21,17 @@ fun readPermissions(context: Context): PermissionSnapshot = PermissionSnapshot(
     overlay = Settings.canDrawOverlays(context),
 )
 
-fun accessibilityIntent(context: Context): Intent = ChessAccessibilityService.settingsIntent()
+/**
+ * The ChessBOT service page, where the toggle is, instead of the long system list the user has to
+ * search through. The action is system API: fall back to the list when no Settings app handles it.
+ */
+fun accessibilityIntent(context: Context): Intent {
+    val component = ComponentName(context, ChessAccessibilityService::class.java)
+    val details = Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS")
+        .putExtra(Intent.EXTRA_COMPONENT_NAME, component.flattenToString())
+    return if (details.resolveActivity(context.packageManager) != null) details
+    else ChessAccessibilityService.settingsIntent()
+}
 
 fun overlayIntent(context: Context): Intent = Intent(
     Settings.ACTION_MANAGE_OVERLAY_PERMISSION,

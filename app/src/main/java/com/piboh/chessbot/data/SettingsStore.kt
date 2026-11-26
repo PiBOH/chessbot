@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.piboh.chessbot.engine.chess.WHITE
 import kotlinx.coroutines.flow.Flow
@@ -22,6 +23,11 @@ data class Settings(
     val showThoughts: Boolean = true,
     val playerColor: Int = WHITE,
     val depth: Int = 12,
+    val engineMode: String = "builtin",
+    val binaryUrl: String = "",
+    val apiUrl: String = "",
+    val apiModel: String = "",
+    val apiKey: String = "",
 )
 
 class SettingsStore(context: Context) {
@@ -36,6 +42,11 @@ class SettingsStore(context: Context) {
                 showThoughts = prefs[Keys.SHOW_THOUGHTS] ?: true,
                 playerColor = prefs[Keys.PLAYER_COLOR] ?: WHITE,
                 depth = prefs[Keys.DEPTH] ?: 12,
+                engineMode = prefs[Keys.ENGINE_MODE] ?: "builtin",
+                binaryUrl = prefs[Keys.BINARY_URL].orEmpty(),
+                apiUrl = prefs[Keys.API_URL].orEmpty(),
+                apiModel = prefs[Keys.API_MODEL].orEmpty(),
+                apiKey = prefs[Keys.API_KEY].orEmpty(),
             )
         }
 
@@ -46,6 +57,11 @@ class SettingsStore(context: Context) {
             prefs[Keys.SHOW_THOUGHTS] = settings.showThoughts
             prefs[Keys.PLAYER_COLOR] = settings.playerColor
             prefs[Keys.DEPTH] = settings.depth
+            prefs[Keys.ENGINE_MODE] = settings.engineMode
+            prefs[Keys.BINARY_URL] = settings.binaryUrl
+            prefs[Keys.API_URL] = settings.apiUrl
+            prefs[Keys.API_MODEL] = settings.apiModel
+            prefs[Keys.API_KEY] = settings.apiKey
         }
     }
 
@@ -55,5 +71,10 @@ class SettingsStore(context: Context) {
         val SHOW_THOUGHTS = booleanPreferencesKey("show_thoughts")
         val PLAYER_COLOR = intPreferencesKey("player_color")
         val DEPTH = intPreferencesKey("depth")
+        val ENGINE_MODE = stringPreferencesKey("engine_mode")
+        val BINARY_URL = stringPreferencesKey("binary_url")
+        val API_URL = stringPreferencesKey("api_url")
+        val API_MODEL = stringPreferencesKey("api_model")
+        val API_KEY = stringPreferencesKey("api_key")
     }
 }

@@ -42,8 +42,9 @@ with accessibility gestures or draws a guide arrow over the board.
 It is a native Android app written in **Kotlin** and **Jetpack Compose**, targeting **Android 15
 (SDK 35)** and running on **Android 8.0+**.
 
-> **Everything local.** No position, move or preference is ever uploaded. The only network call in
-> the whole app checks the official repository for a new release.
+> **Local by default.** No position, move or preference leaves the phone unless you choose the optional
+> AI engine, which sends the position to the endpoint you enter. The app itself only contacts the
+> official repository for updates.
 
 ---
 
@@ -64,7 +65,9 @@ It is a native Android app written in **Kotlin** and **Jetpack Compose**, target
 
 ### 🧠 A complete local engine
 - Built-in Kotlin engine (FEN, legal moves, alpha-beta search) that always works, even without extra files.
-- Optional full UCI engine: drop `libstockfish.so` in `jniLibs` and select it in settings.
+- Engine screen: built-in, a local UCI binary downloaded from a link you paste, or an OpenAI-compatible
+  AI endpoint (your own local server or provider). Only legal moves are accepted; anything else falls
+  back to the built-in engine.
 - Search depth from 4 to 24, play as White or Black.
 
 </td>
@@ -74,6 +77,8 @@ It is a native Android app written in **Kotlin** and **Jetpack Compose**, target
 
 ### ♟️ Plays, or only suggests
 - **Automatic moves** through the accessibility service, dragging the piece on the board.
+- Your colour is read from the pieces at the bottom of the board, so the same install works for White
+  and Black without changing a setting.
 - **Guide arrow** overlay when automatic play is off.
 - Long-press debounce on the assistant role, so holding the button does not start two sessions.
 
@@ -113,10 +118,13 @@ It is a native Android app written in **Kotlin** and **Jetpack Compose**, target
 
 1. Open the [**latest release**](https://github.com/PiBOH/chessbot/releases/latest) page.
 2. Download `ChessBOT.apk` (always the latest) or the versioned `ChessBOT_v<version>.apk`. A
-   `ChessBOT-debug.apk` sits next to them when a debug build was published too.
+   `ChessBOT-debug.apk` sits next to them only when the signed release could not be built.
 3. Allow installation from unknown sources when Android asks.
 4. Open ChessBOT, grant **screen capture**, **display over other apps** and — for automatic moves — the
-   **touch control** accessibility service, then start a match.
+   **touch control** accessibility service, then start a match. Each missing permission has an
+   **Enable** action on the status list.
+5. To start without opening the app, use **Start match** from the long-press menu of the ChessBOT icon,
+   or bind that shortcut to a custom key with a key remapper.
 
 > Requires **Android 8.0 (API 26)** or newer.
 
@@ -169,22 +177,23 @@ The optional UCI engine is not shipped: build it for Android and place it at
 The single source of truth for the version is **`version.txt`**:
 
 ```text
-0.1.0-nightly
+0.2.0-nightly
 ```
 
 Gradle reads it for `versionName` and derives `versionCode` from the numeric core
 (`major*10000 + minor*100 + patch`); the workflow reads the same line to tag the release. A suffix
 (`-nightly`, `-beta`, `-rc`) marks a prerelease, no suffix is a stable release.
 
-- Push a commit to `main` whose message **starts with `v`** (for example `v0.1.0-nightly`):
-  `.github/workflows/auto-release.yml` runs the unit tests, builds the signed release APK and the
-  debug APK, creates the `v<version>` tag and publishes the GitHub release.
+- Push a commit to `main` whose message **starts with `v`** (for example `v0.2.0-nightly`):
+  `.github/workflows/auto-release.yml` runs the unit tests, builds the signed release APK, creates the
+  `v<version>` tag and publishes the GitHub release. The debug APK is built and attached only when the
+  release cannot be signed.
 - The release is a **prerelease** when the version has a suffix, a **stable release** otherwise.
 - It can also be run by hand: **Actions → Auto Release → Run workflow** (version, build type, dry run).
 - The `CHANGELOG.md` section for that version becomes the release notes; recent commits are used when
   there is none. `version.txt` and both changelogs change in the same commit.
-- Assets follow the other PiBOH repositories: `ChessBOT.apk` and `ChessBOT_v<version>.apk`, plus the
-  debug pair and `changelog.md`.
+- Assets follow the other PiBOH repositories: `ChessBOT.apk`, `ChessBOT_v<version>.apk` and
+  `changelog.md`; the debug pair is added only when the signed release is unavailable.
 
 For **signed** releases, add these repository secrets:
 
@@ -218,7 +227,7 @@ app/src/main/java/com/piboh/chessbot/
 └── ui/                        # Theme, glass components, screens
 
 .github/workflows/
-└── auto-release.yml           # Tests, signed + debug APK, tag and GitHub release
+└── auto-release.yml           # Tests, signed APK (debug as fallback), tag and GitHub release
 
 AGENTS.md                      # Architecture, conventions and rules
 CHANGELOG.md                   # Public release notes
@@ -246,8 +255,9 @@ off centre, and needs a device or emulator.
 
 ChessBOT collects nothing. There is no analytics, no telemetry, no advertising and no crash
 reporting. Screen frames are analysed in memory and discarded; settings stay in the app's DataStore.
-The only network request is the optional check for a new GitHub release, which contacts
-`github.com/PiBOH/chessbot` and nothing else.
+The app contacts `github.com/PiBOH/chessbot` for the optional update check. If you enable the AI engine,
+the position is sent to the endpoint you configured and nowhere else; the API key is stored in the
+app's private settings.
 
 ---
 

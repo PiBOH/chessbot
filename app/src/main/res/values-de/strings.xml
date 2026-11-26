@@ -55,6 +55,7 @@
     <string name="settings_engine_note">Lege ein UCI-Binary als libstockfish.so in jniLibs ab, um die vollständige Engine zu nutzen. Die integrierte Engine funktioniert immer.</string>
     <string name="settings_permissions">Berechtigungen</string>
     <string name="settings_open_accessibility">Dienst für Touch-Steuerung</string>
+    <string name="settings_accessibility_help">Aktiviere ChessBOT auf der geöffneten Seite und komm zurück. Android zeigt für jeden Bedienungshilfe-Dienst eine Warnung.</string>
     <string name="settings_open_overlay">Über anderen Apps anzeigen</string>
 
     <string name="activation_title">Aktivierung</string>
@@ -87,4 +88,14 @@
     <string name="updates_install">Download installieren</string>
     <string name="updates_downloading">Download %1$d%%</string>
     <string name="updates_error">Updates konnten nicht geprüft werden.</string>
+    <string name="engine_api">KI-Motor (API)</string>
+    <string name="engine_api_url">Endpunkt-URL</string>
+    <string name="engine_api_model">Modell</string>
+    <string name="engine_api_key">API-Schlüssel</string>
+    <string name="engine_api_note">OpenAI-kompatibler Chat-Completions-Endpunkt. Lokal (Ollama, LM Studio) oder in der Cloud: Die Stellung geht nur an diese URL, und nur in diesem Modus.</string>
+    <string name="engine_binary_url">Link zur Binärdatei</string>
+    <string name="engine_binary_download">Herunterladen und verwenden</string>
+    <string name="engine_binary_working">Wird heruntergeladen…</string>
+    <string name="engine_binary_ready">Binärdatei bereit</string>
+    <string name="engine_binary_failed">Download fehlgeschlagen</string>
 </resources>

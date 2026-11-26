@@ -55,6 +55,7 @@
     <string name="settings_engine_note">पूरा इंजन इस्तेमाल करने के लिए UCI बाइनरी को jniLibs में libstockfish.so नाम से रखें। अंतर्निहित इंजन हमेशा काम करता है।</string>
     <string name="settings_permissions">अनुमतियाँ</string>
     <string name="settings_open_accessibility">स्पर्श नियंत्रण सेवा</string>
+    <string name="settings_accessibility_help">जो पेज खुले उसमें ChessBOT चालू करें और यहाँ वापस आएं। Android हर एक्सेसिबिलिटी सेवा के लिए चेतावनी दिखाता है।</string>
     <string name="settings_open_overlay">अन्य ऐप्स के ऊपर दिखाएँ</string>
 
     <string name="activation_title">सक्रियण</string>
@@ -87,4 +88,14 @@
     <string name="updates_install">डाउनलोड इंस्टॉल करें</string>
     <string name="updates_downloading">डाउनलोड %1$d%%</string>
     <string name="updates_error">अपडेट जाँच नहीं सके।</string>
+    <string name="engine_api">AI इंजन (API)</string>
+    <string name="engine_api_url">एंडपॉइंट URL</string>
+    <string name="engine_api_model">मॉडल</string>
+    <string name="engine_api_key">API कुंजी</string>
+    <string name="engine_api_note">OpenAI chat completions के साथ संगत एंडपॉइंट। स्थानीय सर्वर (Ollama, LM Studio) या क्लाउड चुनें: स्थिति केवल इसी URL पर और केवल इस मोड में भेजी जाती है।</string>
+    <string name="engine_binary_url">बाइनरी लिंक</string>
+    <string name="engine_binary_download">डाउनलोड करें और उपयोग करें</string>
+    <string name="engine_binary_working">डाउनलोड हो रहा है…</string>
+    <string name="engine_binary_ready">बाइनरी तैयार</string>
+    <string name="engine_binary_failed">डाउनलोड विफल</string>
 </resources>

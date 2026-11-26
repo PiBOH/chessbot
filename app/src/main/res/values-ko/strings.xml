@@ -55,6 +55,7 @@
     <string name="settings_engine_note">UCI 바이너리를 libstockfish.so로 jniLibs에 넣으면 전체 엔진을 사용합니다. 내장 엔진은 항상 동작합니다.</string>
     <string name="settings_permissions">권한</string>
     <string name="settings_open_accessibility">터치 제어 서비스</string>
+    <string name="settings_accessibility_help">열린 페이지에서 ChessBOT을 켜고 돌아오세요. Android는 접근성 서비스마다 경고를 표시합니다.</string>
     <string name="settings_open_overlay">다른 앱 위에 표시</string>
 
     <string name="activation_title">활성화</string>
@@ -87,4 +88,14 @@
     <string name="updates_install">다운로드 설치</string>
     <string name="updates_downloading">다운로드 %1$d%%</string>
     <string name="updates_error">업데이트를 확인할 수 없습니다.</string>
+    <string name="engine_api">AI 엔진(API)</string>
+    <string name="engine_api_url">엔드포인트 URL</string>
+    <string name="engine_api_model">모델</string>
+    <string name="engine_api_key">API 키</string>
+    <string name="engine_api_note">OpenAI 호환 chat completions 엔드포인트입니다. 로컬 서버(Ollama, LM Studio) 또는 클라우드를 지정하세요. 이 모드에서만 기보가 해당 URL로 전송됩니다.</string>
+    <string name="engine_binary_url">바이너리 링크</string>
+    <string name="engine_binary_download">다운로드 후 사용</string>
+    <string name="engine_binary_working">다운로드 중…</string>
+    <string name="engine_binary_ready">바이너리 준비됨</string>
+    <string name="engine_binary_failed">다운로드 실패</string>
 </resources>

@@ -140,6 +140,7 @@ fun GameSettingsScreen(
         GlassGroup {
             ActionRow(
                 title = stringResource(R.string.settings_open_accessibility),
+                description = stringResource(R.string.settings_accessibility_help),
                 value = if (permissions.accessibility) stringResource(R.string.status_ready) else stringResource(R.string.status_missing),
                 onClick = onEnableAccessibility,
             )
@@ -231,7 +232,7 @@ private fun LanguageRow(label: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun ChoiceChip(text: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+fun ChoiceChip(text: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))

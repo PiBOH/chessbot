@@ -1,9 +1,11 @@
 package com.piboh.chessbot.ui
 
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -13,8 +15,8 @@ val Ink = Color(0xFF07070A)
 val Accent = Color(0xFFA897FF)
 val Mint = Color(0xFF6FE7C2)
 val TextPrimary = Color(0xFFF5F5F7)
-val TextSecondary = Color(0x99F5F5F7)
-val TextTertiary = Color(0x66F5F5F7)
+val TextSecondary = Color(0xB8F5F5F7)
+val TextTertiary = Color(0x8AF5F5F7)
 val ColorWarning = Color(0xFFFF9B9B)
 
 private val Scheme = darkColorScheme(
@@ -41,5 +43,8 @@ private val AppTypography = Typography(
 
 @Composable
 fun ChessBotTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = Scheme, typography = AppTypography, content = content)
+    // MaterialTheme does not provide a content colour, and the platform default is black.
+    CompositionLocalProvider(LocalContentColor provides TextPrimary) {
+        MaterialTheme(colorScheme = Scheme, typography = AppTypography, content = content)
+    }
 }

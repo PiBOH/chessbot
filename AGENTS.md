@@ -8,9 +8,11 @@ ChessBOT is a native Android app (Kotlin + Jetpack Compose) that watches a chess
 recognises the position locally, asks a chess engine running on the phone for the best move and plays
 it through the accessibility service, or draws a guide arrow when automatic play is off.
 
-Everything is local. There is exactly one network call in the whole app: checking and downloading
-updates from `https://github.com/PiBOH/chessbot` releases. Do not add analytics, cloud engines,
-telemetry, crash reporting or remote config.
+Board recognition, the built-in engine and the moves stay on the device. The app itself contacts only
+`https://github.com/PiBOH/chessbot` releases, for the update check and download. The optional engine
+modes are user-configured and off by default: a UCI binary URL the user pastes, or an
+OpenAI-compatible endpoint they choose (a local server or their own provider). Never ship a default
+endpoint, key or telemetry, and never call an engine endpoint while the built-in engine is selected.
 
 ## Mandatory skill: ponytail
 
@@ -35,7 +37,7 @@ app/src/main/java/com/piboh/chessbot/
 ├── MainActivity.kt               Compose host, projection permission, start/stop
 ├── core/                         AppGraph, SessionBus, AnalysisCoordinator, ActivationGate
 ├── data/SettingsStore.kt         DataStore preferences
-├── engine/                       Engine contract, UCI client, built-in engine
+├── engine/                       Engine contract, built-in engine, UCI client, optional API engine
 │   └── chess/                    FEN, move generation, alpha-beta search
 ├── vision/                       Board detection, piece classification, FEN building
 ├── capture/ScreenCaptureService.kt  MediaProjection → frames

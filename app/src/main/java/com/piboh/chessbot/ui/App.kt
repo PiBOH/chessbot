@@ -30,6 +30,7 @@ fun ChessBotApp(
     onUpdateSettings: (Settings) -> Unit,
     onStart: () -> Unit,
     onStop: () -> Unit,
+    onEnableCapture: () -> Unit,
     onEnableAccessibility: () -> Unit,
     onEnableOverlay: () -> Unit,
     onOpenAssistant: () -> Unit,
@@ -45,7 +46,8 @@ fun ChessBotApp(
     Box(
         Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(Color(0xFF151129), Ink, Color(0xFF06100D))))
+            // Neutral studio backdrop: the glass panes take their light from it, not from a tint.
+            .background(Brush.verticalGradient(listOf(Color(0xFF191920), Ink, Color(0xFF050507))))
             .safeDrawingPadding(),
     ) {
         Crossfade(targetState = screen, animationSpec = tween(180), label = "screen") { target ->
@@ -56,11 +58,13 @@ fun ChessBotApp(
                     onStart = onStart,
                     onStop = onStop,
                     onNavigate = { screen = it },
+                    onEnableCapture = onEnableCapture,
                     onEnableAccessibility = onEnableAccessibility,
                     onEnableOverlay = onEnableOverlay,
                 )
 
                 Screen.Overlay -> OverlaySettingsScreen(settings, onUpdateSettings, back)
+                Screen.Engine -> EngineScreen(settings, onUpdateSettings, back)
                 Screen.Game -> GameSettingsScreen(
                     settings = settings,
                     engineLabel = engineLabel,
@@ -73,7 +77,8 @@ fun ChessBotApp(
 
                 Screen.Activation -> ActivationScreen(onOpenAssistant, back)
                 Screen.Language -> LanguageScreen(back)
-                Screen.About -> AboutScreen(onOpenRepository, back)
+                Screen.About -> AboutScreen(onOpenRepository, onOpenLicense = { screen = Screen.License }, back)
+                Screen.License -> LicenseScreen(back)
                 Screen.Updates -> UpdatesScreen(updateState, onCheckUpdates, onDownloadUpdate, onInstallUpdate, back)
             }
         }

@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.PixelFormat
+import android.graphics.Point
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
 import android.media.ImageReader
@@ -84,11 +85,24 @@ class ScreenCaptureService : Service() {
         return START_STICKY
     }
 
+    /** Whole display, not the app window: the overlay arrow uses the same screen coordinates. */
+    private fun screenSize(): Point {
+        val manager = getSystemService(WindowManager::class.java)
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val bounds = manager.maximumWindowMetrics.bounds
+            Point(bounds.width(), bounds.height())
+        } else {
+            @Suppress("DEPRECATION")
+            val metrics = android.util.DisplayMetrics().also { manager.defaultDisplay.getRealMetrics(it) }
+            Point(metrics.widthPixels, metrics.heightPixels)
+        }
+    }
+
     private fun startCapture(mediaProjection: MediaProjection) {
-        val metrics = resources.displayMetrics
-        val width = metrics.widthPixels
-        val height = metrics.heightPixels
-        val density = metrics.densityDpi
+        val size = screenSize()
+        val width = size.x
+        val height = size.y
+        val density = resources.displayMetrics.densityDpi
 
         val reader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 2)
         imageReader = reader

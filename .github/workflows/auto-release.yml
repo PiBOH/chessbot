@@ -18,9 +18,9 @@ on:
           - release
           - debug
           - both
-        default: both
+        default: release
       allow_unsigned:
-        description: "When signing secrets are missing, publish a debug APK instead of failing"
+        description: "When the release cannot be signed, publish a debug APK instead of failing"
         required: false
         type: boolean
         default: true
@@ -120,8 +120,8 @@ jobs:
         run: |
           set -euo pipefail
           chmod +x gradlew
-          # A v-prefixed push has no inputs: publish both variants there.
-          MODE="${MODE_INPUT:-both}"
+          # A v-prefixed push has no inputs: publish the signed release, debug only as a fallback.
+          MODE="${MODE_INPUT:-release}"
           ALLOW_UNSIGNED="${ALLOW_UNSIGNED_INPUT:-true}"
           VERSION="${{ steps.version.outputs.version }}"
           HAS_KEYSTORE=false
@@ -140,13 +140,18 @@ jobs:
             fi
           }
 
-          build_release() {
-            echo "Signing keystore found: building the signed release APK."
+          prepare_signing() {
             printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
             export KEYSTORE_PATH="$RUNNER_TEMP/release.keystore"
-            ./gradlew :app:assembleRelease --no-daemon --stacktrace
+            # A wrong store password or alias means the release cannot be signed at all.
+            keytool -list -keystore "$KEYSTORE_PATH" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null 2>&1
+          }
+
+          build_release() {
+            echo "Signing keystore found: building the signed release APK."
+            ./gradlew :app:assembleRelease --no-daemon --stacktrace || return 1
             REL_APK="$(find app/build/outputs/apk/release -name '*.apk' -print -quit)"
-            [[ -n "$REL_APK" ]] || { echo "::error::Release APK not found."; exit 1; }
+            [[ -n "$REL_APK" ]] || { echo "::error::Release APK not found."; return 1; }
           }
 
           build_debug() {
@@ -175,15 +180,24 @@ jobs:
 
           case "$MODE" in
             release)
-              if [[ "$HAS_KEYSTORE" == true ]]; then
-                build_release; add_release_assets
-                VARIANT="signed release"
+              if [[ "$HAS_KEYSTORE" == true ]] && prepare_signing; then
+                if build_release; then
+                  add_release_assets
+                  VARIANT="signed release"
+                elif [[ "$ALLOW_UNSIGNED" == true ]]; then
+                  echo "::warning::The release could not be signed: publishing the debug APK instead."
+                  build_debug; add_debug_assets
+                  VARIANT="debug (firma release non riuscita)"
+                else
+                  echo "::error::The release could not be signed and allow_unsigned is disabled."
+                  exit 1
+                fi
               elif [[ "$ALLOW_UNSIGNED" == true ]]; then
-                echo "::warning::Signing secrets missing: publishing a debug APK instead of the release."
+                echo "::warning::Signing secrets missing or invalid: publishing the debug APK instead."
                 build_debug; add_debug_assets
                 VARIANT="debug (firma assente)"
               else
-                echo "::error::Signing secrets missing and allow_unsigned disabled: no APK published."
+                echo "::error::Signing unavailable and allow_unsigned disabled: no APK published."
                 exit 1
               fi
               ;;
@@ -192,16 +206,16 @@ jobs:
               VARIANT="debug"
               ;;
             both)
-              if [[ "$HAS_KEYSTORE" == true ]]; then
-                build_release; add_release_assets
+              if [[ "$HAS_KEYSTORE" == true ]] && prepare_signing && build_release; then
+                add_release_assets
                 build_debug; add_debug_assets
                 VARIANT="signed release + debug"
               elif [[ "$ALLOW_UNSIGNED" == true ]]; then
-                echo "::warning::Signing secrets missing: publishing the debug APK only."
+                echo "::warning::The signed release is unavailable: publishing the debug APK only."
                 build_debug; add_debug_assets
                 VARIANT="debug (firma assente)"
               else
-                echo "::error::Signing secrets missing and allow_unsigned disabled: no APK published."
+                echo "::error::Signing unavailable and allow_unsigned disabled: no APK published."
                 exit 1
               fi
               ;;

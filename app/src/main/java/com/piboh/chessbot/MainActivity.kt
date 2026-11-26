@@ -38,12 +38,21 @@ import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
+    companion object {
+        const val EXTRA_START_MATCH = "com.piboh.chessbot.START_MATCH"
+    }
+
     private val projectionLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             val data = result.data
             if (result.resultCode == RESULT_OK && data != null) {
                 ScreenCaptureService.start(this, result.resultCode, data)
-                OverlayService.start(this)
+                if (Settings.canDrawOverlays(this)) {
+                    OverlayService.start(this)
+                } else {
+                    // The floating bar drives the analysis, so the missing permission comes next.
+                    open(overlayIntent(this))
+                }
             }
         }
 
@@ -66,7 +75,13 @@ class MainActivity : AppCompatActivity() {
 
                 DisposableEffect(lifecycle) {
                     val observer = LifecycleEventObserver { _, event ->
-                        if (event == Lifecycle.Event.ON_RESUME) permissions = readPermissions(context)
+                        if (event == Lifecycle.Event.ON_RESUME) {
+                            permissions = readPermissions(context)
+                            // Coming back from the overlay settings after a capture consent.
+                            if (Settings.canDrawOverlays(context) && SessionBus.status.value != MatchStatus.IDLE) {
+                                OverlayService.start(context)
+                            }
+                        }
                     }
                     lifecycle.addObserver(observer)
                     onDispose { lifecycle.removeObserver(observer) }
@@ -81,6 +96,7 @@ class MainActivity : AppCompatActivity() {
                     onUpdateSettings = { updated -> scope.launch { AppGraph.settings.save(updated) } },
                     onStart = ::startMatch,
                     onStop = { OverlayService.stop(this) },
+                    onEnableCapture = ::requestCapture,
                     onEnableAccessibility = { open(accessibilityIntent(context)) },
                     onEnableOverlay = { open(overlayIntent(context)) },
                     onOpenAssistant = { open(assistantIntent()) },
@@ -94,6 +110,20 @@ class MainActivity : AppCompatActivity() {
                 )
             }
         }
+
+        if (intent?.getBooleanExtra(EXTRA_START_MATCH, false) == true) {
+            intent.removeExtra(EXTRA_START_MATCH)
+            window.decorView.post { startMatch() }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getBooleanExtra(EXTRA_START_MATCH, false)) {
+            intent.removeExtra(EXTRA_START_MATCH)
+            startMatch()
+        }
     }
 
     private fun startMatch() {
@@ -101,6 +131,11 @@ class MainActivity : AppCompatActivity() {
             open(overlayIntent(this))
             return
         }
+        requestCapture()
+    }
+
+    /** The system consent dialog for the screen capture permission. */
+    private fun requestCapture() {
         val manager = getSystemService(MediaProjectionManager::class.java)
         projectionLauncher.launch(manager.createScreenCaptureIntent())
     }

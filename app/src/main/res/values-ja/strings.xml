@@ -55,6 +55,7 @@
     <string name="settings_engine_note">UCI バイナリを libstockfish.so として jniLibs に置くと完全なエンジンを使えます。内蔵エンジンは常に動作します。</string>
     <string name="settings_permissions">権限</string>
     <string name="settings_open_accessibility">タッチ操作サービス</string>
+    <string name="settings_accessibility_help">開いたページで ChessBOT をオンにして戻ってください。Android はユーザー補助サービスごとに警告を表示します。</string>
     <string name="settings_open_overlay">他のアプリの上に表示</string>
 
     <string name="activation_title">起動</string>
@@ -87,4 +88,14 @@
     <string name="updates_install">ダウンロードをインストール</string>
     <string name="updates_downloading">ダウンロード %1$d%%</string>
     <string name="updates_error">更新を確認できませんでした。</string>
+    <string name="engine_api">AI エンジン（API）</string>
+    <string name="engine_api_url">エンドポイント URL</string>
+    <string name="engine_api_model">モデル</string>
+    <string name="engine_api_key">API キー</string>
+    <string name="engine_api_note">OpenAI 互換の chat completions エンドポイント。ローカル（Ollama、LM Studio）でもクラウドでも可。このモードのときだけ、局面がその URL に送信されます。</string>
+    <string name="engine_binary_url">バイナリのリンク</string>
+    <string name="engine_binary_download">ダウンロードして使う</string>
+    <string name="engine_binary_working">ダウンロード中…</string>
+    <string name="engine_binary_ready">バイナリ準備完了</string>
+    <string name="engine_binary_failed">ダウンロード失敗</string>
 </resources>

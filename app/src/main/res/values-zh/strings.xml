@@ -55,6 +55,7 @@
     <string name="settings_engine_note">将 UCI 二进制文件命名为 libstockfish.so 放入 jniLibs 即可使用完整引擎。内置引擎始终可用。</string>
     <string name="settings_permissions">权限</string>
     <string name="settings_open_accessibility">触摸控制服务</string>
+    <string name="settings_accessibility_help">在打开的页面中开启 ChessBOT，然后返回。Android 会为每个无障碍服务显示警告。</string>
     <string name="settings_open_overlay">在其他应用上层显示</string>
 
     <string name="activation_title">激活</string>
@@ -87,4 +88,14 @@
     <string name="updates_install">安装已下载的版本</string>
     <string name="updates_downloading">下载中 %1$d%%</string>
     <string name="updates_error">无法检查更新。</string>
+    <string name="engine_api">AI 引擎（API）</string>
+    <string name="engine_api_url">接口地址</string>
+    <string name="engine_api_model">模型</string>
+    <string name="engine_api_key">API 密钥</string>
+    <string name="engine_api_note">兼容 OpenAI chat completions 的接口。可指向本地服务（Ollama、LM Studio）或云端：仅在选中此模式时，局面才会发送到该地址。</string>
+    <string name="engine_binary_url">二进制链接</string>
+    <string name="engine_binary_download">下载并使用</string>
+    <string name="engine_binary_working">正在下载…</string>
+    <string name="engine_binary_ready">二进制已就绪</string>
+    <string name="engine_binary_failed">下载失败</string>
 </resources>

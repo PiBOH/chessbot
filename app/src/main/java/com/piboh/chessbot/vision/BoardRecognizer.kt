@@ -35,12 +35,19 @@ class BoardRecognizer(private val maxSide: Int = 960) {
         val height: Float get() = cellY * 8f
     }
 
-    fun recognize(source: Bitmap, flipped: Boolean, whiteToMove: Boolean): RecognizedBoard? {
+    fun recognize(source: Bitmap, flippedHint: Boolean, whiteToMove: Boolean): RecognizedBoard? {
         if (source.width < 64 || source.height < 64) return null
         val bitmap = downscale(source)
         val image = grayImage(bitmap)
         val grid = detectGrid(image) ?: return null
-        val squares = readSquares(image, grid, flipped)
+        val screenSquares = readSquares(image, grid)
+        val flipped = boardIsFlipped(screenSquares, flippedHint)
+        val squares = IntArray(64)
+        for (row in 0..7) {
+            for (col in 0..7) {
+                squares[squareIndex(row, col, flipped)] = screenSquares[row * 8 + col]
+            }
+        }
         val fen = fenOf(squares, whiteToMove)
         val position = Position.fromFen(fen) ?: return null
         if (position.legalMoves().isEmpty()) return null
@@ -136,17 +143,36 @@ class BoardRecognizer(private val maxSide: Int = 960) {
         return (contrast / (deviation / 64f + 12f)).coerceIn(0f, 3f) / 2f
     }
 
-    private fun readSquares(image: GrayImage, grid: Grid, flipped: Boolean): IntArray {
+    private fun readSquares(image: GrayImage, grid: Grid): IntArray {
         val squares = IntArray(64)
         for (row in 0..7) {
             for (col in 0..7) {
                 val left = grid.left + col * grid.cellX
                 val top = grid.top + row * grid.cellY
-                squares[squareIndex(row, col, flipped)] =
-                    classifyCell(image, left, top, grid.cellX, grid.cellY)
+                squares[row * 8 + col] = classifyCell(image, left, top, grid.cellX, grid.cellY)
             }
         }
         return squares
+    }
+
+    /**
+     * The player's pieces sit at the bottom of the screen, so the bottom two rows decide the board
+     * orientation; a tie (an almost empty edge) keeps the caller's hint.
+     */
+    private fun boardIsFlipped(screenSquares: IntArray, hint: Boolean): Boolean {
+        var white = 0
+        var black = 0
+        for (row in 6..7) {
+            for (col in 0..7) {
+                val code = screenSquares[row * 8 + col]
+                if (code > 0) white++ else if (code < 0) black++
+            }
+        }
+        return when {
+            black > white -> true
+            white > black -> false
+            else -> hint
+        }
     }
 
     /**

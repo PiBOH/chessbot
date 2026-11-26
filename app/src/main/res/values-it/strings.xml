@@ -55,6 +55,7 @@
     <string name="settings_engine_note">Inserisci un binario UCI in jniLibs come libstockfish.so per usare il motore completo. Il motore integrato funziona sempre.</string>
     <string name="settings_permissions">Permessi</string>
     <string name="settings_open_accessibility">Servizio controllo tocchi</string>
+    <string name="settings_accessibility_help">Attiva ChessBOT nella pagina che si apre, poi torna qui. Android mostra un avviso per ogni servizio di accessibilità.</string>
     <string name="settings_open_overlay">Visualizza sopra altre app</string>
 
     <string name="activation_title">Attivazione</string>
@@ -87,4 +88,14 @@
     <string name="updates_install">Installa il download</string>
     <string name="updates_downloading">Download %1$d%%</string>
     <string name="updates_error">Impossibile controllare gli aggiornamenti.</string>
+    <string name="engine_api">Motore AI (API)</string>
+    <string name="engine_api_url">URL endpoint</string>
+    <string name="engine_api_model">Modello</string>
+    <string name="engine_api_key">Chiave API</string>
+    <string name="engine_api_note">Endpoint compatibile con le chat completions di OpenAI. Puoi puntarlo a un server locale (Ollama, LM Studio) o a un provider cloud: la posizione viene inviata solo a quell\'URL, e solo quando scegli questa modalità.</string>
+    <string name="engine_binary_url">Link del binario</string>
+    <string name="engine_binary_download">Scarica e usa</string>
+    <string name="engine_binary_working">Download in corso…</string>
+    <string name="engine_binary_ready">Binario pronto</string>
+    <string name="engine_binary_failed">Download non riuscito</string>
 </resources>

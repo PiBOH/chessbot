@@ -53,8 +53,19 @@
     <string name="settings_engine_uci">UCI engine on device</string>
     <string name="settings_engine_builtin">Built-in engine</string>
     <string name="settings_engine_note">Drop a UCI binary in jniLibs as libstockfish.so to use the full engine. The built-in engine always works.</string>
+    <string name="engine_api">AI engine (API)</string>
+    <string name="engine_api_url">Endpoint URL</string>
+    <string name="engine_api_model">Model</string>
+    <string name="engine_api_key">API key</string>
+    <string name="engine_api_note">OpenAI-compatible chat completions endpoint. Point it at a local server (Ollama, LM Studio) or a cloud provider: the position is sent only to that URL, and only when this mode is selected.</string>
+    <string name="engine_binary_url">Binary link</string>
+    <string name="engine_binary_download">Download and use</string>
+    <string name="engine_binary_working">Downloading…</string>
+    <string name="engine_binary_ready">Binary ready</string>
+    <string name="engine_binary_failed">Download failed</string>
     <string name="settings_permissions">Permissions</string>
     <string name="settings_open_accessibility">Touch control service</string>
+    <string name="settings_accessibility_help">Turn on ChessBOT on the page that opens, then come back. Android shows a warning for every accessibility service.</string>
     <string name="settings_open_overlay">Display over other apps</string>
 
     <string name="activation_title">Activation</string>

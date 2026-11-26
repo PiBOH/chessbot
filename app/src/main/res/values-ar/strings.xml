@@ -55,6 +55,7 @@
     <string name="settings_engine_note">ضع ملف UCI الثنائي في jniLibs باسم libstockfish.so لاستخدام المحرك الكامل. المحرك المدمج يعمل دائمًا.</string>
     <string name="settings_permissions">الأذونات</string>
     <string name="settings_open_accessibility">خدمة التحكم باللمس</string>
+    <string name="settings_accessibility_help">شغّل ChessBOT في الصفحة التي تُفتح ثم ارجع. يعرض Android تحذيرًا لكل خدمة إمكانية وصول.</string>
     <string name="settings_open_overlay">الظهور فوق التطبيقات الأخرى</string>
 
     <string name="activation_title">التفعيل</string>
@@ -87,4 +88,14 @@
     <string name="updates_install">تثبيت التنزيل</string>
     <string name="updates_downloading">جارٍ التنزيل %1$d%%</string>
     <string name="updates_error">تعذر التحقق من التحديثات.</string>
+    <string name="engine_api">محرك ذكاء اصطناعي (API)</string>
+    <string name="engine_api_url">عنوان URL للنقطة النهائية</string>
+    <string name="engine_api_model">النموذج</string>
+    <string name="engine_api_key">مفتاح API</string>
+    <string name="engine_api_note">نقطة نهاية متوافقة مع chat completions من OpenAI. خادم محلي (Ollama، LM Studio) أو سحابي: يُرسل الوضع إلى هذا العنوان فقط، وفي هذا النمط فقط.</string>
+    <string name="engine_binary_url">رابط الملف التنفيذي</string>
+    <string name="engine_binary_download">نزّل واستخدم</string>
+    <string name="engine_binary_working">جارٍ التنزيل…</string>
+    <string name="engine_binary_ready">الملف جاهز</string>
+    <string name="engine_binary_failed">فشل التنزيل</string>
 </resources>

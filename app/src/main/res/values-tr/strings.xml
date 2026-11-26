@@ -55,6 +55,7 @@
     <string name="settings_engine_note">Tam motoru kullanmak için UCI ikili dosyasını jniLibs içine libstockfish.so adıyla koy. Yerleşik motor her zaman çalışır.</string>
     <string name="settings_permissions">İzinler</string>
     <string name="settings_open_accessibility">Dokunma denetimi servisi</string>
+    <string name="settings_accessibility_help">Açılan sayfada ChessBOT\'u açıp buraya dönün. Android her erişilebilirlik servisi için uyarı gösterir.</string>
     <string name="settings_open_overlay">Diğer uygulamaların üzerinde göster</string>
 
     <string name="activation_title">Etkinleştirme</string>
@@ -87,4 +88,14 @@
     <string name="updates_install">İndirileni kur</string>
     <string name="updates_downloading">İndiriliyor %1$d%%</string>
     <string name="updates_error">Güncellemeler denetlenemedi.</string>
+    <string name="engine_api">AI motoru (API)</string>
+    <string name="engine_api_url">Uç nokta URL\'si</string>
+    <string name="engine_api_model">Model</string>
+    <string name="engine_api_key">API anahtarı</string>
+    <string name="engine_api_note">OpenAI chat completions uyumlu uç nokta. Yerel sunucu (Ollama, LM Studio) veya bulut: pozisyon yalnızca bu adrese ve yalnızca bu modda gönderilir.</string>
+    <string name="engine_binary_url">İkili dosya bağlantısı</string>
+    <string name="engine_binary_download">İndir ve kullan</string>
+    <string name="engine_binary_working">İndiriliyor…</string>
+    <string name="engine_binary_ready">İkili dosya hazır</string>
+    <string name="engine_binary_failed">İndirme başarısız</string>
 </resources>

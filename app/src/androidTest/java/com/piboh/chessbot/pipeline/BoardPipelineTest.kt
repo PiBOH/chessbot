@@ -73,7 +73,7 @@ class BoardPipelineTest {
     @Test
     fun detectsBoardOffsetFromTheCentre() {
         val frame = TestBoard.render(fen, width = 1440, height = 1440, left = 620, top = 80, cell = 80)
-        val result = BoardRecognizer().recognize(frame, flipped = false, whiteToMove = true)
+        val result = BoardRecognizer().recognize(frame, flippedHint = false, whiteToMove = true)
         assertNotNull(result)
         assertEquals(620f, result!!.geometry.left.toFloat(), 10f)
         assertEquals(80f, result.geometry.top.toFloat(), 10f)

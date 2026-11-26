@@ -31,6 +31,7 @@ fun HomeScreen(
     onStart: () -> Unit,
     onStop: () -> Unit,
     onNavigate: (Screen) -> Unit,
+    onEnableCapture: () -> Unit,
     onEnableAccessibility: () -> Unit,
     onEnableOverlay: () -> Unit,
 ) {
@@ -76,6 +77,8 @@ fun HomeScreen(
                 title = stringResource(R.string.home_projection),
                 value = statusText(permissions.capture),
                 active = permissions.capture,
+                actionLabel = if (permissions.capture) null else stringResource(R.string.common_enable),
+                onAction = onEnableCapture,
             )
             RowDivider()
             StatusRow(
@@ -100,6 +103,8 @@ fun HomeScreen(
             CategoryRow("◈", Accent, stringResource(R.string.category_overlay), onClick = { onNavigate(Screen.Overlay) })
             RowDivider()
             CategoryRow("⚙", Mint, stringResource(R.string.category_settings), onClick = { onNavigate(Screen.Game) })
+            RowDivider()
+            CategoryRow("♜", Color(0xFF9AE6B4), stringResource(R.string.settings_engine), onClick = { onNavigate(Screen.Engine) })
             RowDivider()
             CategoryRow("⚡", Color(0xFFF5B26B), stringResource(R.string.category_activation), onClick = { onNavigate(Screen.Activation) })
             RowDivider()

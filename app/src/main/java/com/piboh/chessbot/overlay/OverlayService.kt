@@ -7,7 +7,6 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.graphics.PixelFormat
-import android.os.Build
 import android.os.IBinder
 import android.provider.Settings as AndroidSettings
 import android.view.Gravity
@@ -114,10 +113,6 @@ class OverlayService : Service() {
         ).apply {
             gravity = Gravity.BOTTOM
             y = (28 * resources.displayMetrics.density).toInt()
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                flags = flags or WindowManager.LayoutParams.FLAG_BLUR_BEHIND
-                blurBehindRadius = 40
-            }
         }
 
         val added = runCatching {
