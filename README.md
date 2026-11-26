@@ -1,5 +1,5 @@
 <p align="center">
- <img src="logo.png" alt="ChessBOT logo" width="150">
+ <img src="logo.png" alt="ChessBOT logo" width="195">
 </p>
 
 <h1 align="center">ChessBOT</h1>
@@ -112,7 +112,8 @@ It is a native Android app written in **Kotlin** and **Jetpack Compose**, target
 ## 📲 Install
 
 1. Open the [**latest release**](https://github.com/PiBOH/chessbot/releases/latest) page.
-2. Download `ChessBOT-<version>.apk` (the `.sha256` file is next to it if you want to verify the download).
+2. Download `ChessBOT.apk` (always the latest) or the versioned `ChessBOT_v<version>.apk`. A
+   `ChessBOT-debug.apk` sits next to them when a debug build was published too.
 3. Allow installation from unknown sources when Android asks.
 4. Open ChessBOT, grant **screen capture**, **display over other apps** and — for automatic moves — the
    **touch control** accessibility service, then start a match.
@@ -163,15 +164,27 @@ The optional UCI engine is not shipped: build it for Android and place it at
 
 ---
 
-## 🚀 Versioning and signed releases
+## 🚀 Versioning and automatic releases
 
-The single source of truth for the version is **`version.txt`**. Gradle reads it for `versionName`
-and derives `versionCode` from it, and the release workflow verifies that the pushed tag matches it.
+The single source of truth for the version is **`version.txt`**:
 
-- Pushing a `v*` tag runs `.github/workflows/release.yml`: unit tests, signed APK, SHA-256 and a
-  GitHub release with `CHANGELOG.md` as notes.
-- **Actions → Release → Run workflow** produces a draft release without a tag.
-- `version.txt` and both changelogs change in the same commit.
+```text
+0.1.0-nightly
+```
+
+Gradle reads it for `versionName` and derives `versionCode` from the numeric core
+(`major*10000 + minor*100 + patch`); the workflow reads the same line to tag the release. A suffix
+(`-nightly`, `-beta`, `-rc`) marks a prerelease, no suffix is a stable release.
+
+- Push a commit to `main` whose message **starts with `v`** (for example `v0.1.0-nightly`):
+  `.github/workflows/auto-release.yml` runs the unit tests, builds the signed release APK and the
+  debug APK, creates the `v<version>` tag and publishes the GitHub release.
+- The release is a **prerelease** when the version has a suffix, a **stable release** otherwise.
+- It can also be run by hand: **Actions → Auto Release → Run workflow** (version, build type, dry run).
+- The `CHANGELOG.md` section for that version becomes the release notes; recent commits are used when
+  there is none. `version.txt` and both changelogs change in the same commit.
+- Assets follow the other PiBOH repositories: `ChessBOT.apk` and `ChessBOT_v<version>.apk`, plus the
+  debug pair and `changelog.md`.
 
 For **signed** releases, add these repository secrets:
 
@@ -205,7 +218,7 @@ app/src/main/java/com/piboh/chessbot/
 └── ui/                        # Theme, glass components, screens
 
 .github/workflows/
-└── release.yml                # Tests, signed APK, GitHub release
+└── auto-release.yml           # Tests, signed + debug APK, tag and GitHub release
 
 AGENTS.md                      # Architecture, conventions and rules
 CHANGELOG.md                   # Public release notes

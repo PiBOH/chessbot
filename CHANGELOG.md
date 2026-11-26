@@ -5,6 +5,8 @@ SemVer and always match `version.txt`.
 
 ## [Unreleased]
 
+## [0.1.0-nightly] - 2026-11-26
+
 ### Added
 
 - Board detection from screen contours, so the board no longer has to be centred.
@@ -15,6 +17,12 @@ SemVer and always match `version.txt`.
 
 - Piece colour and type are read against each square's own empty colour, so tall pieces on light
   squares are no longer misread.
+- Public numbering restarts at 0.1.0: this is the first nightly build of the new series.
+
+### Fixed
+
+- Release builds are signed with the project keystore again, and the APK reports the version from
+  `version.txt` instead of an empty name and a negative code.
 
 ## [1.0.0] - 2026-11-26
 

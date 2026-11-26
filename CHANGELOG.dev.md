@@ -4,6 +4,23 @@ Technical tracking for development builds. Keep entries short: what changed and 
 
 ## [Unreleased]
 
+## [0.1.0-nightly] - 2026-11-26
+
+### Build
+
+- `version.txt` moves to `0.1.0-nightly`: `versionName` keeps the suffix, `versionCode` comes from the
+  numeric core only and is now `100`, so an APK built from this version cannot be installed over a
+  `1.0.0` build (`versionCode` `10000`). Uninstall the old build, or raise the numeric part before
+  shipping a stable update.
+- `Auto Release` workflow (`.github/workflows/auto-release.yml`) replaces the tag-triggered `Release`:
+  a push to `main` whose head commit message starts with `v` builds signed release + debug APKs,
+  creates the `v<version>` tag, and publishes a prerelease or a stable release from the SemVer suffix.
+  Assets follow the other PiBOH repositories: `ChessBOT.apk` plus `ChessBOT_v<version>.apk`.
+- `app/build.gradle.kts` resolves the keystore against the repository root and no longer shadows the
+  signing/version fields, so `assembleRelease` produces a signed APK with the right version.
+- `gradlew` is executable in the repository again; the release workflow failed with
+  `./gradlew: Permission denied`.
+
 ### Vision
 
 - `vision/BoardGridDetector`: contour detection replaces the centred-square assumption. Edge

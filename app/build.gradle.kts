@@ -10,7 +10,8 @@ plugins {
 // Single source of truth: the repository root version.txt. The names are suffixed because inside
 // defaultConfig { } the receiver's own versionName/versionCode properties would shadow them.
 val appVersionName = rootProject.file("version.txt").readText().trim()
-val versionParts = appVersionName.split(".").mapNotNull { it.toIntOrNull() }
+// A prerelease suffix (-nightly, -beta) belongs to versionName but not to versionCode.
+val versionParts = appVersionName.substringBefore('-').split(".").mapNotNull { it.toIntOrNull() }
 val appVersionCode = versionParts.take(3).fold(0) { acc, part -> acc * 100 + part.coerceIn(0, 99) }
 
 // Release signing comes from keystore.properties (local) or environment variables (CI).

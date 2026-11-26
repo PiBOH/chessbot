@@ -66,13 +66,19 @@ Services talk through `SessionBus` only. No service holds a reference to another
 
 ## Version and changelog are one unit
 
-1. `version.txt` (root, `MAJOR.MINOR.PATCH`) is the only version source. `app/build.gradle.kts` reads
-   it for `versionName` and derives `versionCode` as `major*10000 + minor*100 + patch`.
-2. Bump `version.txt` and add an entry to **both** changelogs in the same commit:
-   - `CHANGELOG.md` for user-facing stable releases, headed `## [x.y.z] - YYYY-MM-DD`.
+1. `version.txt` (root, `MAJOR.MINOR.PATCH` with an optional SemVer suffix such as `-nightly`,
+   `-beta` or `-rc`) is the only version source. `app/build.gradle.kts` reads it for `versionName`
+   and derives `versionCode` from the numeric core as `major*10000 + minor*100 + patch`.
+2. A non-empty suffix is a prerelease; no suffix is a stable release. The workflow derives the
+   channel from the suffix, so nothing else has to be declared.
+3. Bump `version.txt` and add an entry to **both** changelogs in the same commit:
+   - `CHANGELOG.md` for user-facing notes, headed `## [x.y.z] - YYYY-MM-DD` (suffix included in the
+     heading when there is one).
    - `CHANGELOG.dev.md` for technical notes, migrations and known limits.
-3. The release workflow fails if the pushed tag does not match `version.txt`.
-4. Never reuse or decrement a published version.
+4. `Auto Release` (`.github/workflows/auto-release.yml`) publishes on a push to `main` whose head
+   commit message starts with `v`; the workflow creates the `v<version>` tag itself.
+5. Never reuse or decrement a published version, and never make a stable release sort below an
+   earlier prerelease of the same series.
 
 ## Language strings
 
@@ -108,8 +114,8 @@ adb shell am instrument -w com.piboh.chessbot.test/androidx.test.runner.AndroidJ
 - Write commit messages in English, imperative mood: one or two sentences about why the change was
   made, not a list of files.
 - No AI attribution. Never add a `Co-Authored-By` trailer or a "Generated with" line.
-- Never tag or publish a release unless asked. Pushing to `main` publishes nothing; only a pushed `v*`
-  tag runs the release workflow.
+- Pushing to `main` publishes nothing unless the head commit message starts with `v` (for example
+  `v0.1.0-nightly`): that is the release signal, so use it only when the user asked for a release.
 
 ## Checks before committing
 
