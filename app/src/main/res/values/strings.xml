@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ChessBOT</string>
+    <string name="app_tagline">Local chess coach, on your screen</string>
+
+    <string name="accessibility_label">ChessBOT</string>
+    <string name="accessibility_description">Reads the board on screen and plays the suggested move. Everything stays on this device.</string>
+
+    <string name="common_back">Back</string>
+    <string name="common_enable">Enable</string>
+    <string name="common_open">Open</string>
+    <string name="common_none">Not configured</string>
+    <string name="common_auto">Automatic</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_missing">Missing</string>
+
+    <string name="home_status">Status</string>
+    <string name="home_projection">Screen capture</string>
+    <string name="home_accessibility">Touch control</string>
+    <string name="home_overlay">Floating bar</string>
+    <string name="home_start">Start match</string>
+    <string name="home_stop">Stop match</string>
+    <string name="home_running">Live</string>
+    <string name="home_idle">Idle</string>
+    <string name="home_setup_hint">Grant screen capture and touch control, then open any chess app or site.</string>
+
+    <string name="category_overlay">Overlay bar</string>
+    <string name="category_settings">Game settings</string>
+    <string name="category_activation">Activation</string>
+    <string name="category_language">Language</string>
+    <string name="category_about">About</string>
+    <string name="category_updates">Updates</string>
+
+    <string name="overlay_title">Overlay bar</string>
+    <string name="overlay_auto_move">Play moves automatically</string>
+    <string name="overlay_auto_move_desc">Drags the piece on the board through the touch service. When off, only the guide arrow appears.</string>
+    <string name="overlay_arrow">Guide arrow</string>
+    <string name="overlay_arrow_desc">Draws the suggested move on top of the board.</string>
+    <string name="overlay_thoughts">Engine thoughts</string>
+    <string name="overlay_thoughts_desc">Shows evaluation, depth and variation in the floating bar.</string>
+    <string name="overlay_turn_you">Your move</string>
+    <string name="overlay_turn_waiting">Waiting for the opponent</string>
+    <string name="overlay_thinking">Thinking</string>
+    <string name="overlay_depth">depth %1$d</string>
+
+    <string name="settings_title">Game settings</string>
+    <string name="settings_player_color">Play as</string>
+    <string name="settings_white">White</string>
+    <string name="settings_black">Black</string>
+    <string name="settings_depth">Search depth</string>
+    <string name="settings_depth_desc">Higher depth means stronger moves and more battery use.</string>
+    <string name="settings_engine">Engine</string>
+    <string name="settings_engine_uci">UCI engine on device</string>
+    <string name="settings_engine_builtin">Built-in engine</string>
+    <string name="settings_engine_note">Drop a UCI binary in jniLibs as libstockfish.so to use the full engine. The built-in engine always works.</string>
+    <string name="settings_permissions">Permissions</string>
+    <string name="settings_open_accessibility">Touch control service</string>
+    <string name="settings_open_overlay">Display over other apps</string>
+
+    <string name="activation_title">Activation</string>
+    <string name="activation_debounce">Long-press debounce</string>
+    <string name="activation_debounce_desc">The assistant role opens the bar once every 1300 ms, so a held button does not open it twice.</string>
+    <string name="activation_assistant">Digital assistant</string>
+    <string name="activation_assistant_desc">Set ChessBOT as the digital assistant to start it from the long-press of the navigation button.</string>
+    <string name="activation_open">Assistant settings</string>
+    <string name="activation_test">Launcher fallback</string>
+    <string name="activation_test_desc">Gestures and occupied shortcuts are common. Opening the app from the icon always works.</string>
+
+    <string name="language_title">Language</string>
+    <string name="language_system">System default</string>
+    <string name="language_note">The interface follows the app language. The engine and the board stay unchanged.</string>
+
+    <string name="about_title">About</string>
+    <string name="about_author">Author</string>
+    <string name="about_version">Version</string>
+    <string name="about_license">License</string>
+    <string name="about_repository">Repository</string>
+    <string name="about_local">Everything runs on this device</string>
+    <string name="about_local_desc">Board recognition, engine and moves never leave the phone. The only network call checks the official repository for updates.</string>
+
+    <string name="updates_title">Updates</string>
+    <string name="updates_check">Check for updates</string>
+    <string name="updates_checking">Checking…</string>
+    <string name="updates_current">You are on the latest version.</string>
+    <string name="updates_available">Version %1$s is available.</string>
+    <string name="updates_download">Download and install</string>
+    <string name="updates_install">Install download</string>
+    <string name="updates_downloading">Downloading %1$d%%</string>
+    <string name="updates_error">Could not check for updates.</string>
+</resources>

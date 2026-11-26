@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ChessBOT</string>
+    <string name="app_tagline">画面の上のチェスコーチ</string>
+
+    <string name="accessibility_label">ChessBOT</string>
+    <string name="accessibility_description">画面の盤面を読み取り、提案された手を指します。すべてこの端末内で完結します。</string>
+
+    <string name="common_back">戻る</string>
+    <string name="common_enable">有効にする</string>
+    <string name="common_open">開く</string>
+    <string name="common_none">未設定</string>
+    <string name="common_auto">自動</string>
+    <string name="status_ready">準備完了</string>
+    <string name="status_missing">不足</string>
+
+    <string name="home_status">状態</string>
+    <string name="home_projection">画面キャプチャ</string>
+    <string name="home_accessibility">タッチ操作</string>
+    <string name="home_overlay">フローティングバー</string>
+    <string name="home_start">対局を開始</string>
+    <string name="home_stop">対局を終了</string>
+    <string name="home_running">実行中</string>
+    <string name="home_idle">待機中</string>
+    <string name="home_setup_hint">画面キャプチャとタッチ操作を許可してから、チェスのアプリやサイトを開いてください。</string>
+
+    <string name="category_overlay">フローティングバー</string>
+    <string name="category_settings">対局設定</string>
+    <string name="category_activation">起動</string>
+    <string name="category_language">言語</string>
+    <string name="category_about">このアプリ</string>
+    <string name="category_updates">アップデート</string>
+
+    <string name="overlay_title">フローティングバー</string>
+    <string name="overlay_auto_move">手を自動で指す</string>
+    <string name="overlay_auto_move_desc">タッチサービスで盤上の駒をドラッグします。オフのときはガイド矢印だけが表示されます。</string>
+    <string name="overlay_arrow">ガイド矢印</string>
+    <string name="overlay_arrow_desc">提案された手を盤面の上に描画します。</string>
+    <string name="overlay_thoughts">エンジンの思考</string>
+    <string name="overlay_thoughts_desc">評価値、深さ、変化をフローティングバーに表示します。</string>
+    <string name="overlay_turn_you">あなたの番</string>
+    <string name="overlay_turn_waiting">相手を待っています</string>
+    <string name="overlay_thinking">思考中</string>
+    <string name="overlay_depth">深さ %1$d</string>
+
+    <string name="settings_title">対局設定</string>
+    <string name="settings_player_color">手番</string>
+    <string name="settings_white">白</string>
+    <string name="settings_black">黒</string>
+    <string name="settings_depth">読みの深さ</string>
+    <string name="settings_depth_desc">深さを上げると手が強くなり、バッテリー消費も増えます。</string>
+    <string name="settings_engine">エンジン</string>
+    <string name="settings_engine_uci">端末上の UCI エンジン</string>
+    <string name="settings_engine_builtin">内蔵エンジン</string>
+    <string name="settings_engine_note">UCI バイナリを libstockfish.so として jniLibs に置くと完全なエンジンを使えます。内蔵エンジンは常に動作します。</string>
+    <string name="settings_permissions">権限</string>
+    <string name="settings_open_accessibility">タッチ操作サービス</string>
+    <string name="settings_open_overlay">他のアプリの上に表示</string>
+
+    <string name="activation_title">起動</string>
+    <string name="activation_debounce">長押しのデバウンス</string>
+    <string name="activation_debounce_desc">アシスタント役は 1300 ミリ秒に一度だけバーを開くので、押し続けても二重に開きません。</string>
+    <string name="activation_assistant">デジタルアシスタント</string>
+    <string name="activation_assistant_desc">ChessBOT をデジタルアシスタントに設定すると、ナビゲーションボタンの長押しで起動できます。</string>
+    <string name="activation_open">アシスタント設定</string>
+    <string name="activation_test">アイコンから起動</string>
+    <string name="activation_test_desc">ジェスチャーや使用済みのショートカットはよくあります。アイコンからの起動は常に使えます。</string>
+
+    <string name="language_title">言語</string>
+    <string name="language_system">システムの既定</string>
+    <string name="language_note">画面表示はアプリの言語に従います。エンジンと盤面は変わりません。</string>
+
+    <string name="about_title">このアプリ</string>
+    <string name="about_author">作者</string>
+    <string name="about_version">バージョン</string>
+    <string name="about_license">ライセンス</string>
+    <string name="about_repository">リポジトリ</string>
+    <string name="about_local">すべてこの端末で動作します</string>
+    <string name="about_local_desc">盤面認識、エンジン、指し手がスマートフォンの外に出ることはありません。ネットワーク通信は公式リポジトリの更新確認のみです。</string>
+
+    <string name="updates_title">アップデート</string>
+    <string name="updates_check">更新を確認</string>
+    <string name="updates_checking">確認中…</string>
+    <string name="updates_current">最新バージョンです。</string>
+    <string name="updates_available">バージョン %1$s が利用可能です。</string>
+    <string name="updates_download">ダウンロードしてインストール</string>
+    <string name="updates_install">ダウンロードをインストール</string>
+    <string name="updates_downloading">ダウンロード %1$d%%</string>
+    <string name="updates_error">更新を確認できませんでした。</string>
+</resources>

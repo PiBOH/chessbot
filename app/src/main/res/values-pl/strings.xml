@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ChessBOT</string>
+    <string name="app_tagline">Twój trener szachowy na ekranie</string>
+
+    <string name="accessibility_label">ChessBOT</string>
+    <string name="accessibility_description">Odczytuje szachownicę na ekranie i wykonuje sugerowany ruch. Wszystko zostaje na tym urządzeniu.</string>
+
+    <string name="common_back">Wstecz</string>
+    <string name="common_enable">Włącz</string>
+    <string name="common_open">Otwórz</string>
+    <string name="common_none">Nie skonfigurowano</string>
+    <string name="common_auto">Automatycznie</string>
+    <string name="status_ready">Gotowe</string>
+    <string name="status_missing">Brak</string>
+
+    <string name="home_status">Stan</string>
+    <string name="home_projection">Przechwytywanie ekranu</string>
+    <string name="home_accessibility">Sterowanie dotykiem</string>
+    <string name="home_overlay">Pływający pasek</string>
+    <string name="home_start">Rozpocznij partię</string>
+    <string name="home_stop">Zakończ partię</string>
+    <string name="home_running">Aktywne</string>
+    <string name="home_idle">Bezczynne</string>
+    <string name="home_setup_hint">Przyznaj przechwytywanie ekranu i sterowanie dotykiem, a potem otwórz dowolną aplikację lub stronę szachową.</string>
+
+    <string name="category_overlay">Pływający pasek</string>
+    <string name="category_settings">Ustawienia partii</string>
+    <string name="category_activation">Aktywacja</string>
+    <string name="category_language">Język</string>
+    <string name="category_about">O aplikacji</string>
+    <string name="category_updates">Aktualizacje</string>
+
+    <string name="overlay_title">Pływający pasek</string>
+    <string name="overlay_auto_move">Wykonuj ruchy automatycznie</string>
+    <string name="overlay_auto_move_desc">Przeciąga figurę na szachownicy przez usługę dotyku. Po wyłączeniu widać tylko strzałkę podpowiedzi.</string>
+    <string name="overlay_arrow">Strzałka podpowiedzi</string>
+    <string name="overlay_arrow_desc">Rysuje sugerowany ruch nad szachownicą.</string>
+    <string name="overlay_thoughts">Myśli silnika</string>
+    <string name="overlay_thoughts_desc">Pokazuje ocenę, głębokość i wariant na pływającym pasku.</string>
+    <string name="overlay_turn_you">Twój ruch</string>
+    <string name="overlay_turn_waiting">Czekam na przeciwnika</string>
+    <string name="overlay_thinking">Myśli</string>
+    <string name="overlay_depth">głębokość %1$d</string>
+
+    <string name="settings_title">Ustawienia partii</string>
+    <string name="settings_player_color">Grasz</string>
+    <string name="settings_white">Białymi</string>
+    <string name="settings_black">Czarnymi</string>
+    <string name="settings_depth">Głębokość przeszukiwania</string>
+    <string name="settings_depth_desc">Większa głębokość to mocniejsze ruchy i większe zużycie baterii.</string>
+    <string name="settings_engine">Silnik</string>
+    <string name="settings_engine_uci">Silnik UCI na urządzeniu</string>
+    <string name="settings_engine_builtin">Silnik wbudowany</string>
+    <string name="settings_engine_note">Umieść plik binarny UCI w jniLibs jako libstockfish.so, aby użyć pełnego silnika. Silnik wbudowany działa zawsze.</string>
+    <string name="settings_permissions">Uprawnienia</string>
+    <string name="settings_open_accessibility">Usługa sterowania dotykiem</string>
+    <string name="settings_open_overlay">Wyświetlaj nad innymi aplikacjami</string>
+
+    <string name="activation_title">Aktywacja</string>
+    <string name="activation_debounce">Opóźnienie długiego naciśnięcia</string>
+    <string name="activation_debounce_desc">Rola asystenta otwiera pasek raz na 1300 ms, więc przytrzymany przycisk nie otworzy go dwa razy.</string>
+    <string name="activation_assistant">Asystent cyfrowy</string>
+    <string name="activation_assistant_desc">Ustaw ChessBOT jako asystenta cyfrowego, aby uruchamiać go długim naciśnięciem przycisku nawigacji.</string>
+    <string name="activation_open">Ustawienia asystenta</string>
+    <string name="activation_test">Uruchamianie z ikony</string>
+    <string name="activation_test_desc">Gesty i zajęte skróty są częste. Otwieranie aplikacji z ikony działa zawsze.</string>
+
+    <string name="language_title">Język</string>
+    <string name="language_system">Domyślny systemu</string>
+    <string name="language_note">Interfejs podąża za językiem aplikacji. Silnik i szachownica się nie zmieniają.</string>
+
+    <string name="about_title">O aplikacji</string>
+    <string name="about_author">Autor</string>
+    <string name="about_version">Wersja</string>
+    <string name="about_license">Licencja</string>
+    <string name="about_repository">Repozytorium</string>
+    <string name="about_local">Wszystko działa na tym urządzeniu</string>
+    <string name="about_local_desc">Rozpoznawanie szachownicy, silnik i ruchy nigdy nie opuszczają telefonu. Jedyne połączenie sieciowe sprawdza aktualizacje w oficjalnym repozytorium.</string>
+
+    <string name="updates_title">Aktualizacje</string>
+    <string name="updates_check">Sprawdź aktualizacje</string>
+    <string name="updates_checking">Sprawdzanie…</string>
+    <string name="updates_current">Masz najnowszą wersję.</string>
+    <string name="updates_available">Wersja %1$s jest dostępna.</string>
+    <string name="updates_download">Pobierz i zainstaluj</string>
+    <string name="updates_install">Zainstaluj pobrane</string>
+    <string name="updates_downloading">Pobieranie %1$d%%</string>
+    <string name="updates_error">Nie udało się sprawdzić aktualizacji.</string>
+</resources>

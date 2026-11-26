@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ChessBOT</string>
+    <string name="app_tagline">आपकी स्क्रीन पर शतरंज कोच</string>
+
+    <string name="accessibility_label">ChessBOT</string>
+    <string name="accessibility_description">स्क्रीन पर बोर्ड पढ़ता है और सुझाई गई चाल चलता है। सब कुछ इसी डिवाइस पर रहता है।</string>
+
+    <string name="common_back">वापस</string>
+    <string name="common_enable">सक्षम करें</string>
+    <string name="common_open">खोलें</string>
+    <string name="common_none">कॉन्फ़िगर नहीं</string>
+    <string name="common_auto">स्वचालित</string>
+    <string name="status_ready">तैयार</string>
+    <string name="status_missing">अनुपलब्ध</string>
+
+    <string name="home_status">स्थिति</string>
+    <string name="home_projection">स्क्रीन कैप्चर</string>
+    <string name="home_accessibility">स्पर्श नियंत्रण</string>
+    <string name="home_overlay">फ़्लोटिंग बार</string>
+    <string name="home_start">मैच शुरू करें</string>
+    <string name="home_stop">मैच समाप्त करें</string>
+    <string name="home_running">सक्रिय</string>
+    <string name="home_idle">निष्क्रिय</string>
+    <string name="home_setup_hint">स्क्रीन कैप्चर और स्पर्श नियंत्रण दें, फिर कोई भी शतरंज ऐप या साइट खोलें।</string>
+
+    <string name="category_overlay">फ़्लोटिंग बार</string>
+    <string name="category_settings">गेम सेटिंग्स</string>
+    <string name="category_activation">सक्रियण</string>
+    <string name="category_language">भाषा</string>
+    <string name="category_about">परिचय</string>
+    <string name="category_updates">अपडेट</string>
+
+    <string name="overlay_title">फ़्लोटिंग बार</string>
+    <string name="overlay_auto_move">चालें अपने आप चलें</string>
+    <string name="overlay_auto_move_desc">स्पर्श सेवा से बोर्ड पर मोहरा खींचता है। बंद होने पर सिर्फ़ मार्गदर्शक तीर दिखता है।</string>
+    <string name="overlay_arrow">मार्गदर्शक तीर</string>
+    <string name="overlay_arrow_desc">सुझाई गई चाल बोर्ड पर बनाता है।</string>
+    <string name="overlay_thoughts">इंजन के विचार</string>
+    <string name="overlay_thoughts_desc">मूल्यांकन, गहराई और वैरिएशन फ़्लोटिंग बार में दिखाता है।</string>
+    <string name="overlay_turn_you">आपकी चाल</string>
+    <string name="overlay_turn_waiting">प्रतिद्वंद्वी की प्रतीक्षा</string>
+    <string name="overlay_thinking">सोच रहा है</string>
+    <string name="overlay_depth">गहराई %1$d</string>
+
+    <string name="settings_title">गेम सेटिंग्स</string>
+    <string name="settings_player_color">आप खेलते हैं</string>
+    <string name="settings_white">सफ़ेद</string>
+    <string name="settings_black">काला</string>
+    <string name="settings_depth">खोज की गहराई</string>
+    <string name="settings_depth_desc">ज़्यादा गहराई का मतलब मज़बूत चालें और ज़्यादा बैटरी खपत।</string>
+    <string name="settings_engine">इंजन</string>
+    <string name="settings_engine_uci">डिवाइस पर UCI इंजन</string>
+    <string name="settings_engine_builtin">अंतर्निहित इंजन</string>
+    <string name="settings_engine_note">पूरा इंजन इस्तेमाल करने के लिए UCI बाइनरी को jniLibs में libstockfish.so नाम से रखें। अंतर्निहित इंजन हमेशा काम करता है।</string>
+    <string name="settings_permissions">अनुमतियाँ</string>
+    <string name="settings_open_accessibility">स्पर्श नियंत्रण सेवा</string>
+    <string name="settings_open_overlay">अन्य ऐप्स के ऊपर दिखाएँ</string>
+
+    <string name="activation_title">सक्रियण</string>
+    <string name="activation_debounce">लंबे दबाव का डिबाउंस</string>
+    <string name="activation_debounce_desc">सहायक भूमिका हर 1300 मि.से. में एक बार बार खोलती है, ताकि दबाया हुआ बटन उसे दो बार न खोले।</string>
+    <string name="activation_assistant">डिजिटल सहायक</string>
+    <string name="activation_assistant_desc">ChessBOT को डिजिटल सहायक बनाएँ ताकि नेविगेशन बटन दबाकर रखने से यह शुरू हो।</string>
+    <string name="activation_open">सहायक सेटिंग्स</string>
+    <string name="activation_test">आइकन से शुरू करें</string>
+    <string name="activation_test_desc">जेस्चर और व्यस्त शॉर्टकट आम हैं। आइकन से ऐप खोलना हमेशा काम करता है।</string>
+
+    <string name="language_title">भाषा</string>
+    <string name="language_system">सिस्टम डिफ़ॉल्ट</string>
+    <string name="language_note">इंटरफ़ेस ऐप की भाषा का पालन करता है। इंजन और बोर्ड नहीं बदलते।</string>
+
+    <string name="about_title">परिचय</string>
+    <string name="about_author">लेखक</string>
+    <string name="about_version">संस्करण</string>
+    <string name="about_license">लाइसेंस</string>
+    <string name="about_repository">रिपॉज़िटरी</string>
+    <string name="about_local">सब कुछ इसी डिवाइस पर चलता है</string>
+    <string name="about_local_desc">बोर्ड पहचान, इंजन और चालें कभी फ़ोन से बाहर नहीं जातीं। एकमात्र नेटवर्क कॉल आधिकारिक रिपॉज़िटरी से अपडेट जाँचता है।</string>
+
+    <string name="updates_title">अपडेट</string>
+    <string name="updates_check">अपडेट जाँचें</string>
+    <string name="updates_checking">जाँच हो रही है…</string>
+    <string name="updates_current">आपके पास नवीनतम संस्करण है।</string>
+    <string name="updates_available">संस्करण %1$s उपलब्ध है।</string>
+    <string name="updates_download">डाउनलोड और इंस्टॉल करें</string>
+    <string name="updates_install">डाउनलोड इंस्टॉल करें</string>
+    <string name="updates_downloading">डाउनलोड %1$d%%</string>
+    <string name="updates_error">अपडेट जाँच नहीं सके।</string>
+</resources>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ChessBOT</string>
+    <string name="app_tagline">Твой шахматный тренер на экране</string>
+
+    <string name="accessibility_label">ChessBOT</string>
+    <string name="accessibility_description">Читает доску на экране и делает предложенный ход. Всё остаётся на этом устройстве.</string>
+
+    <string name="common_back">Назад</string>
+    <string name="common_enable">Включить</string>
+    <string name="common_open">Открыть</string>
+    <string name="common_none">Не настроено</string>
+    <string name="common_auto">Автоматически</string>
+    <string name="status_ready">Готово</string>
+    <string name="status_missing">Отсутствует</string>
+
+    <string name="home_status">Состояние</string>
+    <string name="home_projection">Запись экрана</string>
+    <string name="home_accessibility">Управление касаниями</string>
+    <string name="home_overlay">Плавающая панель</string>
+    <string name="home_start">Начать партию</string>
+    <string name="home_stop">Завершить партию</string>
+    <string name="home_running">Активно</string>
+    <string name="home_idle">Ожидание</string>
+    <string name="home_setup_hint">Разреши запись экрана и управление касаниями, затем открой любое шахматное приложение или сайт.</string>
+
+    <string name="category_overlay">Плавающая панель</string>
+    <string name="category_settings">Настройки партии</string>
+    <string name="category_activation">Активация</string>
+    <string name="category_language">Язык</string>
+    <string name="category_about">О приложении</string>
+    <string name="category_updates">Обновления</string>
+
+    <string name="overlay_title">Плавающая панель</string>
+    <string name="overlay_auto_move">Играть ходы автоматически</string>
+    <string name="overlay_auto_move_desc">Перетаскивает фигуру на доске через службу касаний. Если выключено, показывается только стрелка-подсказка.</string>
+    <string name="overlay_arrow">Стрелка-подсказка</string>
+    <string name="overlay_arrow_desc">Рисует предложенный ход поверх доски.</string>
+    <string name="overlay_thoughts">Мысли движка</string>
+    <string name="overlay_thoughts_desc">Показывает оценку, глубину и вариант в плавающей панели.</string>
+    <string name="overlay_turn_you">Твой ход</string>
+    <string name="overlay_turn_waiting">Ждём соперника</string>
+    <string name="overlay_thinking">Думает</string>
+    <string name="overlay_depth">глубина %1$d</string>
+
+    <string name="settings_title">Настройки партии</string>
+    <string name="settings_player_color">Ты играешь</string>
+    <string name="settings_white">Белыми</string>
+    <string name="settings_black">Чёрными</string>
+    <string name="settings_depth">Глубина поиска</string>
+    <string name="settings_depth_desc">Большая глубина — сильнее ходы и больше расход батареи.</string>
+    <string name="settings_engine">Движок</string>
+    <string name="settings_engine_uci">UCI-движок на устройстве</string>
+    <string name="settings_engine_builtin">Встроенный движок</string>
+    <string name="settings_engine_note">Положи UCI-бинарник в jniLibs с именем libstockfish.so, чтобы использовать полный движок. Встроенный движок работает всегда.</string>
+    <string name="settings_permissions">Разрешения</string>
+    <string name="settings_open_accessibility">Служба управления касаниями</string>
+    <string name="settings_open_overlay">Поверх других приложений</string>
+
+    <string name="activation_title">Активация</string>
+    <string name="activation_debounce">Защита от повторов долгого нажатия</string>
+    <string name="activation_debounce_desc">Роль ассистента открывает панель раз в 1300 мс, чтобы удержание кнопки не открывало её дважды.</string>
+    <string name="activation_assistant">Цифровой ассистент</string>
+    <string name="activation_assistant_desc">Назначь ChessBOT цифровым ассистентом, чтобы запускать его долгим нажатием кнопки навигации.</string>
+    <string name="activation_open">Настройки ассистента</string>
+    <string name="activation_test">Запуск с иконки</string>
+    <string name="activation_test_desc">Жесты и занятые ярлыки — обычное дело. Запуск приложения с иконки работает всегда.</string>
+
+    <string name="language_title">Язык</string>
+    <string name="language_system">Как в системе</string>
+    <string name="language_note">Интерфейс следует языку приложения. Движок и доска не меняются.</string>
+
+    <string name="about_title">О приложении</string>
+    <string name="about_author">Автор</string>
+    <string name="about_version">Версия</string>
+    <string name="about_license">Лицензия</string>
+    <string name="about_repository">Репозиторий</string>
+    <string name="about_local">Всё работает на этом устройстве</string>
+    <string name="about_local_desc">Распознавание доски, движок и ходы никогда не покидают телефон. Единственный сетевой запрос проверяет обновления в официальном репозитории.</string>
+
+    <string name="updates_title">Обновления</string>
+    <string name="updates_check">Проверить обновления</string>
+    <string name="updates_checking">Проверка…</string>
+    <string name="updates_current">У тебя последняя версия.</string>
+    <string name="updates_available">Доступна версия %1$s.</string>
+    <string name="updates_download">Скачать и установить</string>
+    <string name="updates_install">Установить загрузку</string>
+    <string name="updates_downloading">Загрузка %1$d%%</string>
+    <string name="updates_error">Не удалось проверить обновления.</string>
+</resources>

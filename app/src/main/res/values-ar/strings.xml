@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ChessBOT</string>
+    <string name="app_tagline">مدرب الشطرنج الخاص بك على الشاشة</string>
+
+    <string name="accessibility_label">ChessBOT</string>
+    <string name="accessibility_description">يقرأ الرقعة على الشاشة ويلعب النقلة المقترحة. كل شيء يبقى على هذا الجهاز.</string>
+
+    <string name="common_back">رجوع</string>
+    <string name="common_enable">تفعيل</string>
+    <string name="common_open">فتح</string>
+    <string name="common_none">غير مهيأ</string>
+    <string name="common_auto">تلقائي</string>
+    <string name="status_ready">جاهز</string>
+    <string name="status_missing">مفقود</string>
+
+    <string name="home_status">الحالة</string>
+    <string name="home_projection">تسجيل الشاشة</string>
+    <string name="home_accessibility">التحكم باللمس</string>
+    <string name="home_overlay">الشريط العائم</string>
+    <string name="home_start">بدء المباراة</string>
+    <string name="home_stop">إنهاء المباراة</string>
+    <string name="home_running">نشط</string>
+    <string name="home_idle">في الانتظار</string>
+    <string name="home_setup_hint">امنح تسجيل الشاشة والتحكم باللمس، ثم افتح أي تطبيق أو موقع شطرنج.</string>
+
+    <string name="category_overlay">الشريط العائم</string>
+    <string name="category_settings">إعدادات المباراة</string>
+    <string name="category_activation">التفعيل</string>
+    <string name="category_language">اللغة</string>
+    <string name="category_about">حول</string>
+    <string name="category_updates">التحديثات</string>
+
+    <string name="overlay_title">الشريط العائم</string>
+    <string name="overlay_auto_move">لعب النقلات تلقائيًا</string>
+    <string name="overlay_auto_move_desc">يسحب القطعة على الرقعة عبر خدمة اللمس. عند الإيقاف يظهر سهم الإرشاد فقط.</string>
+    <string name="overlay_arrow">سهم الإرشاد</string>
+    <string name="overlay_arrow_desc">يرسم النقلة المقترحة فوق الرقعة.</string>
+    <string name="overlay_thoughts">أفكار المحرك</string>
+    <string name="overlay_thoughts_desc">يعرض التقييم والعمق والتنويع في الشريط العائم.</string>
+    <string name="overlay_turn_you">دورك</string>
+    <string name="overlay_turn_waiting">بانتظار الخصم</string>
+    <string name="overlay_thinking">يفكر</string>
+    <string name="overlay_depth">العمق %1$d</string>
+
+    <string name="settings_title">إعدادات المباراة</string>
+    <string name="settings_player_color">تلعب بـ</string>
+    <string name="settings_white">الأبيض</string>
+    <string name="settings_black">الأسود</string>
+    <string name="settings_depth">عمق البحث</string>
+    <string name="settings_depth_desc">زيادة العمق تعني نقلات أقوى واستهلاكًا أكبر للبطارية.</string>
+    <string name="settings_engine">المحرك</string>
+    <string name="settings_engine_uci">محرك UCI على الجهاز</string>
+    <string name="settings_engine_builtin">المحرك المدمج</string>
+    <string name="settings_engine_note">ضع ملف UCI الثنائي في jniLibs باسم libstockfish.so لاستخدام المحرك الكامل. المحرك المدمج يعمل دائمًا.</string>
+    <string name="settings_permissions">الأذونات</string>
+    <string name="settings_open_accessibility">خدمة التحكم باللمس</string>
+    <string name="settings_open_overlay">الظهور فوق التطبيقات الأخرى</string>
+
+    <string name="activation_title">التفعيل</string>
+    <string name="activation_debounce">تخفيف الضغط المطول</string>
+    <string name="activation_debounce_desc">يفتح دور المساعد الشريط مرة واحدة كل 1300 مللي ثانية، حتى لا يفتحه زر مضغوط مرتين.</string>
+    <string name="activation_assistant">المساعد الرقمي</string>
+    <string name="activation_assistant_desc">عيّن ChessBOT مساعدًا رقميًا لتشغيله بالضغط المطول على زر التنقل.</string>
+    <string name="activation_open">إعدادات المساعد</string>
+    <string name="activation_test">التشغيل من الأيقونة</string>
+    <string name="activation_test_desc">الإيماءات والاختصارات المشغولة شائعة. فتح التطبيق من الأيقونة يعمل دائمًا.</string>
+
+    <string name="language_title">اللغة</string>
+    <string name="language_system">لغة النظام</string>
+    <string name="language_note">تتبع الواجهة لغة التطبيق. المحرك والرقعة لا يتغيران.</string>
+
+    <string name="about_title">حول</string>
+    <string name="about_author">المؤلف</string>
+    <string name="about_version">الإصدار</string>
+    <string name="about_license">الرخصة</string>
+    <string name="about_repository">المستودع</string>
+    <string name="about_local">كل شيء يعمل على هذا الجهاز</string>
+    <string name="about_local_desc">التعرف على الرقعة والمحرك والنقلات لا تترك الهاتف أبدًا. طلب الشبكة الوحيد يتحقق من التحديثات في المستودع الرسمي.</string>
+
+    <string name="updates_title">التحديثات</string>
+    <string name="updates_check">التحقق من التحديثات</string>
+    <string name="updates_checking">جارٍ التحقق…</string>
+    <string name="updates_current">لديك أحدث إصدار.</string>
+    <string name="updates_available">الإصدار %1$s متاح.</string>
+    <string name="updates_download">تنزيل وتثبيت</string>
+    <string name="updates_install">تثبيت التنزيل</string>
+    <string name="updates_downloading">جارٍ التنزيل %1$d%%</string>
+    <string name="updates_error">تعذر التحقق من التحديثات.</string>
+</resources>

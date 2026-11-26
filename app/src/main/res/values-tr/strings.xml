@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ChessBOT</string>
+    <string name="app_tagline">Ekranındaki satranç koçun</string>
+
+    <string name="accessibility_label">ChessBOT</string>
+    <string name="accessibility_description">Ekrandaki tahtayı okur ve önerilen hamleyi oynar. Her şey bu cihazda kalır.</string>
+
+    <string name="common_back">Geri</string>
+    <string name="common_enable">Etkinleştir</string>
+    <string name="common_open">Aç</string>
+    <string name="common_none">Yapılandırılmadı</string>
+    <string name="common_auto">Otomatik</string>
+    <string name="status_ready">Hazır</string>
+    <string name="status_missing">Eksik</string>
+
+    <string name="home_status">Durum</string>
+    <string name="home_projection">Ekran kaydı</string>
+    <string name="home_accessibility">Dokunma denetimi</string>
+    <string name="home_overlay">Yüzen çubuk</string>
+    <string name="home_start">Maça başla</string>
+    <string name="home_stop">Maçı bitir</string>
+    <string name="home_running">Etkin</string>
+    <string name="home_idle">Boşta</string>
+    <string name="home_setup_hint">Ekran kaydı ve dokunma denetimi izinlerini ver, sonra herhangi bir satranç uygulaması veya sitesi aç.</string>
+
+    <string name="category_overlay">Yüzen çubuk</string>
+    <string name="category_settings">Oyun ayarları</string>
+    <string name="category_activation">Etkinleştirme</string>
+    <string name="category_language">Dil</string>
+    <string name="category_about">Hakkında</string>
+    <string name="category_updates">Güncellemeler</string>
+
+    <string name="overlay_title">Yüzen çubuk</string>
+    <string name="overlay_auto_move">Hamleleri otomatik oyna</string>
+    <string name="overlay_auto_move_desc">Tahtadaki taşı dokunma servisiyle sürükler. Kapalıyken yalnızca kılavuz oku görünür.</string>
+    <string name="overlay_arrow">Kılavuz oku</string>
+    <string name="overlay_arrow_desc">Önerilen hamleyi tahtanın üzerine çizer.</string>
+    <string name="overlay_thoughts">Motor düşünceleri</string>
+    <string name="overlay_thoughts_desc">Değerlendirmeyi, derinliği ve varyantı yüzen çubukta gösterir.</string>
+    <string name="overlay_turn_you">Sıra sende</string>
+    <string name="overlay_turn_waiting">Rakip bekleniyor</string>
+    <string name="overlay_thinking">Düşünüyor</string>
+    <string name="overlay_depth">derinlik %1$d</string>
+
+    <string name="settings_title">Oyun ayarları</string>
+    <string name="settings_player_color">Taş rengin</string>
+    <string name="settings_white">Beyaz</string>
+    <string name="settings_black">Siyah</string>
+    <string name="settings_depth">Arama derinliği</string>
+    <string name="settings_depth_desc">Daha yüksek derinlik daha güçlü hamleler ve daha fazla pil tüketimi demektir.</string>
+    <string name="settings_engine">Motor</string>
+    <string name="settings_engine_uci">Cihazdaki UCI motoru</string>
+    <string name="settings_engine_builtin">Yerleşik motor</string>
+    <string name="settings_engine_note">Tam motoru kullanmak için UCI ikili dosyasını jniLibs içine libstockfish.so adıyla koy. Yerleşik motor her zaman çalışır.</string>
+    <string name="settings_permissions">İzinler</string>
+    <string name="settings_open_accessibility">Dokunma denetimi servisi</string>
+    <string name="settings_open_overlay">Diğer uygulamaların üzerinde göster</string>
+
+    <string name="activation_title">Etkinleştirme</string>
+    <string name="activation_debounce">Uzun basma gecikmesi</string>
+    <string name="activation_debounce_desc">Asistan rolü çubuğu 1300 ms\'de bir kez açar, böylece basılı tutulan düğme onu iki kez açmaz.</string>
+    <string name="activation_assistant">Dijital asistan</string>
+    <string name="activation_assistant_desc">Gezinme düğmesine uzun basarak başlatmak için ChessBOT\'u dijital asistan yap.</string>
+    <string name="activation_open">Asistan ayarları</string>
+    <string name="activation_test">Simgeden başlatma</string>
+    <string name="activation_test_desc">Hareketler ve dolu kısayollar yaygındır. Uygulamayı simgeden açmak her zaman çalışır.</string>
+
+    <string name="language_title">Dil</string>
+    <string name="language_system">Sistem varsayılanı</string>
+    <string name="language_note">Arayüz uygulama dilini izler. Motor ve tahta değişmez.</string>
+
+    <string name="about_title">Hakkında</string>
+    <string name="about_author">Geliştirici</string>
+    <string name="about_version">Sürüm</string>
+    <string name="about_license">Lisans</string>
+    <string name="about_repository">Depo</string>
+    <string name="about_local">Her şey bu cihazda çalışır</string>
+    <string name="about_local_desc">Tahta tanıma, motor ve hamleler telefondan asla çıkmaz. Tek ağ isteği resmî depodaki güncellemeleri denetler.</string>
+
+    <string name="updates_title">Güncellemeler</string>
+    <string name="updates_check">Güncellemeleri denetle</string>
+    <string name="updates_checking">Denetleniyor…</string>
+    <string name="updates_current">En son sürümdesin.</string>
+    <string name="updates_available">%1$s sürümü hazır.</string>
+    <string name="updates_download">İndir ve kur</string>
+    <string name="updates_install">İndirileni kur</string>
+    <string name="updates_downloading">İndiriliyor %1$d%%</string>
+    <string name="updates_error">Güncellemeler denetlenemedi.</string>
+</resources>

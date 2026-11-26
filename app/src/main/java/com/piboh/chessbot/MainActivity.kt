@@ -1,0 +1,111 @@
+package com.piboh.chessbot
+
+import android.content.Intent
+import android.graphics.Color
+import android.media.projection.MediaProjectionManager
+import android.os.Bundle
+import android.provider.Settings
+import androidx.activity.SystemBarStyle
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.piboh.chessbot.capture.ScreenCaptureService
+import com.piboh.chessbot.core.AppGraph
+import com.piboh.chessbot.core.MatchStatus
+import com.piboh.chessbot.core.SessionBus
+import com.piboh.chessbot.data.Settings as AppSettings
+import com.piboh.chessbot.overlay.OverlayService
+import com.piboh.chessbot.ui.ChessBotApp
+import com.piboh.chessbot.ui.ChessBotTheme
+import com.piboh.chessbot.ui.accessibilityIntent
+import com.piboh.chessbot.ui.assistantIntent
+import com.piboh.chessbot.ui.overlayIntent
+import com.piboh.chessbot.ui.readPermissions
+import com.piboh.chessbot.ui.repositoryIntent
+import kotlinx.coroutines.launch
+
+class MainActivity : AppCompatActivity() {
+
+    private val projectionLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            val data = result.data
+            if (result.resultCode == RESULT_OK && data != null) {
+                ScreenCaptureService.start(this, result.resultCode, data)
+                OverlayService.start(this)
+            }
+        }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+        )
+        setContent {
+            ChessBotTheme {
+                val context = LocalContext.current
+                val scope = rememberCoroutineScope()
+                val status by SessionBus.status.collectAsState()
+                val settings by AppGraph.settings.settings.collectAsState(initial = AppSettings())
+                val updateState by AppGraph.updates.state.collectAsState()
+                var permissions by remember { mutableStateOf(readPermissions(context)) }
+                val lifecycle = LocalLifecycleOwner.current.lifecycle
+                val running = status != MatchStatus.IDLE
+
+                DisposableEffect(lifecycle) {
+                    val observer = LifecycleEventObserver { _, event ->
+                        if (event == Lifecycle.Event.ON_RESUME) permissions = readPermissions(context)
+                    }
+                    lifecycle.addObserver(observer)
+                    onDispose { lifecycle.removeObserver(observer) }
+                }
+
+                ChessBotApp(
+                    permissions = permissions.copy(capture = running),
+                    running = running,
+                    settings = settings,
+                    engineLabel = remember { AppGraph.engine.engineLabel },
+                    updateState = updateState,
+                    onUpdateSettings = { updated -> scope.launch { AppGraph.settings.save(updated) } },
+                    onStart = ::startMatch,
+                    onStop = { OverlayService.stop(this) },
+                    onEnableAccessibility = { open(accessibilityIntent(context)) },
+                    onEnableOverlay = { open(overlayIntent(context)) },
+                    onOpenAssistant = { open(assistantIntent()) },
+                    onOpenRepository = { open(repositoryIntent()) },
+                    onCheckUpdates = { AppGraph.updates.check() },
+                    onDownloadUpdate = { AppGraph.updates.download(it) },
+                    onInstallUpdate = { file ->
+                        if (AppGraph.updates.canInstallPackages()) AppGraph.updates.install(file)
+                        else AppGraph.updates.requestInstallPermission()
+                    },
+                )
+            }
+        }
+    }
+
+    private fun startMatch() {
+        if (!Settings.canDrawOverlays(this)) {
+            open(overlayIntent(this))
+            return
+        }
+        val manager = getSystemService(MediaProjectionManager::class.java)
+        projectionLauncher.launch(manager.createScreenCaptureIntent())
+    }
+
+    private fun open(intent: Intent) {
+        runCatching { startActivity(intent) }
+    }
+}

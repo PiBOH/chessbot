@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ChessBOT</string>
+    <string name="app_tagline">Dein Schachtrainer auf dem Bildschirm</string>
+
+    <string name="accessibility_label">ChessBOT</string>
+    <string name="accessibility_description">Liest das Brett auf dem Bildschirm und spielt den vorgeschlagenen Zug. Alles bleibt auf diesem Gerät.</string>
+
+    <string name="common_back">Zurück</string>
+    <string name="common_enable">Aktivieren</string>
+    <string name="common_open">Öffnen</string>
+    <string name="common_none">Nicht eingerichtet</string>
+    <string name="common_auto">Automatisch</string>
+    <string name="status_ready">Bereit</string>
+    <string name="status_missing">Fehlt</string>
+
+    <string name="home_status">Status</string>
+    <string name="home_projection">Bildschirmaufnahme</string>
+    <string name="home_accessibility">Touch-Steuerung</string>
+    <string name="home_overlay">Schwebende Leiste</string>
+    <string name="home_start">Partie starten</string>
+    <string name="home_stop">Partie beenden</string>
+    <string name="home_running">Aktiv</string>
+    <string name="home_idle">Inaktiv</string>
+    <string name="home_setup_hint">Erlaube Bildschirmaufnahme und Touch-Steuerung und öffne dann eine Schach-App oder eine Schachseite.</string>
+
+    <string name="category_overlay">Overlay-Leiste</string>
+    <string name="category_settings">Partie-Einstellungen</string>
+    <string name="category_activation">Aktivierung</string>
+    <string name="category_language">Sprache</string>
+    <string name="category_about">Über</string>
+    <string name="category_updates">Updates</string>
+
+    <string name="overlay_title">Overlay-Leiste</string>
+    <string name="overlay_auto_move">Züge automatisch spielen</string>
+    <string name="overlay_auto_move_desc">Zieht die Figur über den Touch-Dienst auf dem Brett. Ausgeschaltet erscheint nur der Hinweispfeil.</string>
+    <string name="overlay_arrow">Hinweispfeil</string>
+    <string name="overlay_arrow_desc">Zeichnet den vorgeschlagenen Zug über das Brett.</string>
+    <string name="overlay_thoughts">Gedanken der Engine</string>
+    <string name="overlay_thoughts_desc">Zeigt Bewertung, Tiefe und Variante in der schwebenden Leiste.</string>
+    <string name="overlay_turn_you">Du bist am Zug</string>
+    <string name="overlay_turn_waiting">Warte auf den Gegner</string>
+    <string name="overlay_thinking">Denkt nach</string>
+    <string name="overlay_depth">Tiefe %1$d</string>
+
+    <string name="settings_title">Partie-Einstellungen</string>
+    <string name="settings_player_color">Du spielst als</string>
+    <string name="settings_white">Weiß</string>
+    <string name="settings_black">Schwarz</string>
+    <string name="settings_depth">Suchtiefe</string>
+    <string name="settings_depth_desc">Mehr Tiefe bedeutet stärkere Züge und mehr Akkuverbrauch.</string>
+    <string name="settings_engine">Engine</string>
+    <string name="settings_engine_uci">UCI-Engine auf dem Gerät</string>
+    <string name="settings_engine_builtin">Integrierte Engine</string>
+    <string name="settings_engine_note">Lege ein UCI-Binary als libstockfish.so in jniLibs ab, um die vollständige Engine zu nutzen. Die integrierte Engine funktioniert immer.</string>
+    <string name="settings_permissions">Berechtigungen</string>
+    <string name="settings_open_accessibility">Dienst für Touch-Steuerung</string>
+    <string name="settings_open_overlay">Über anderen Apps anzeigen</string>
+
+    <string name="activation_title">Aktivierung</string>
+    <string name="activation_debounce">Entprellung des langen Drückens</string>
+    <string name="activation_debounce_desc">Die Assistentenrolle öffnet die Leiste alle 1300 ms einmal, damit ein gehaltener Knopf sie nicht doppelt öffnet.</string>
+    <string name="activation_assistant">Digitaler Assistent</string>
+    <string name="activation_assistant_desc">Lege ChessBOT als digitalen Assistenten fest, um die App durch langes Drücken des Navigationsknopfs zu starten.</string>
+    <string name="activation_open">Assistenteneinstellungen</string>
+    <string name="activation_test">Start über das Symbol</string>
+    <string name="activation_test_desc">Gesten und belegte Verknüpfungen sind üblich. Die App über das Symbol zu öffnen funktioniert immer.</string>
+
+    <string name="language_title">Sprache</string>
+    <string name="language_system">Systemstandard</string>
+    <string name="language_note">Die Oberfläche folgt der Sprache der App. Engine und Brett bleiben unverändert.</string>
+
+    <string name="about_title">Über</string>
+    <string name="about_author">Autor</string>
+    <string name="about_version">Version</string>
+    <string name="about_license">Lizenz</string>
+    <string name="about_repository">Repository</string>
+    <string name="about_local">Alles läuft auf diesem Gerät</string>
+    <string name="about_local_desc">Brett-Erkennung, Engine und Züge verlassen nie das Telefon. Die einzige Netzwerkanfrage prüft das offizielle Repository auf Updates.</string>
+
+    <string name="updates_title">Updates</string>
+    <string name="updates_check">Nach Updates suchen</string>
+    <string name="updates_checking">Prüfe…</string>
+    <string name="updates_current">Du hast die neueste Version.</string>
+    <string name="updates_available">Version %1$s ist verfügbar.</string>
+    <string name="updates_download">Herunterladen und installieren</string>
+    <string name="updates_install">Download installieren</string>
+    <string name="updates_downloading">Download %1$d%%</string>
+    <string name="updates_error">Updates konnten nicht geprüft werden.</string>
+</resources>

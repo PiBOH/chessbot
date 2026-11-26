@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ChessBOT</string>
+    <string name="app_tagline">Il tuo coach di scacchi, sul tuo schermo</string>
+
+    <string name="accessibility_label">ChessBOT</string>
+    <string name="accessibility_description">Legge la scacchiera sullo schermo e gioca la mossa suggerita. Tutto resta su questo dispositivo.</string>
+
+    <string name="common_back">Indietro</string>
+    <string name="common_enable">Attiva</string>
+    <string name="common_open">Apri</string>
+    <string name="common_none">Non configurato</string>
+    <string name="common_auto">Automatico</string>
+    <string name="status_ready">Pronto</string>
+    <string name="status_missing">Mancante</string>
+
+    <string name="home_status">Stato</string>
+    <string name="home_projection">Cattura schermo</string>
+    <string name="home_accessibility">Controllo tocchi</string>
+    <string name="home_overlay">Barra flottante</string>
+    <string name="home_start">Inizia partita</string>
+    <string name="home_stop">Termina partita</string>
+    <string name="home_running">Attiva</string>
+    <string name="home_idle">In attesa</string>
+    <string name="home_setup_hint">Concedi cattura schermo e controllo tocchi, poi apri qualsiasi app o sito di scacchi.</string>
+
+    <string name="category_overlay">Barra overlay</string>
+    <string name="category_settings">Impostazioni partita</string>
+    <string name="category_activation">Attivazione</string>
+    <string name="category_language">Lingua</string>
+    <string name="category_about">Informazioni</string>
+    <string name="category_updates">Aggiornamenti</string>
+
+    <string name="overlay_title">Barra overlay</string>
+    <string name="overlay_auto_move">Gioca le mosse in automatico</string>
+    <string name="overlay_auto_move_desc">Trascina il pezzo sulla scacchiera tramite il servizio tocchi. Se disattivo, appare solo la freccia guida.</string>
+    <string name="overlay_arrow">Freccia guida</string>
+    <string name="overlay_arrow_desc">Disegna la mossa suggerita sopra la scacchiera.</string>
+    <string name="overlay_thoughts">Pensieri del motore</string>
+    <string name="overlay_thoughts_desc">Mostra valutazione, profondità e variante nella barra flottante.</string>
+    <string name="overlay_turn_you">Tocca a te</string>
+    <string name="overlay_turn_waiting">In attesa dell\'avversario</string>
+    <string name="overlay_thinking">Sto pensando</string>
+    <string name="overlay_depth">profondità %1$d</string>
+
+    <string name="settings_title">Impostazioni partita</string>
+    <string name="settings_player_color">Giochi con</string>
+    <string name="settings_white">Bianco</string>
+    <string name="settings_black">Nero</string>
+    <string name="settings_depth">Profondità di ricerca</string>
+    <string name="settings_depth_desc">Più profondità significa mosse migliori e più consumo di batteria.</string>
+    <string name="settings_engine">Motore</string>
+    <string name="settings_engine_uci">Motore UCI sul dispositivo</string>
+    <string name="settings_engine_builtin">Motore integrato</string>
+    <string name="settings_engine_note">Inserisci un binario UCI in jniLibs come libstockfish.so per usare il motore completo. Il motore integrato funziona sempre.</string>
+    <string name="settings_permissions">Permessi</string>
+    <string name="settings_open_accessibility">Servizio controllo tocchi</string>
+    <string name="settings_open_overlay">Visualizza sopra altre app</string>
+
+    <string name="activation_title">Attivazione</string>
+    <string name="activation_debounce">Debounce pressione lunga</string>
+    <string name="activation_debounce_desc">Il ruolo assistente apre la barra una volta ogni 1300 ms, così un tasto tenuto premuto non la apre due volte.</string>
+    <string name="activation_assistant">Assistente digitale</string>
+    <string name="activation_assistant_desc">Imposta ChessBOT come assistente digitale per avviarlo dalla pressione lunga del tasto di navigazione.</string>
+    <string name="activation_open">Impostazioni assistente</string>
+    <string name="activation_test">Avvio dall\'icona</string>
+    <string name="activation_test_desc">Le gesture e le scorciatoie occupate sono comuni. Aprire l\'app dall\'icona funziona sempre.</string>
+
+    <string name="language_title">Lingua</string>
+    <string name="language_system">Predefinita di sistema</string>
+    <string name="language_note">L\'interfaccia segue la lingua dell\'app. Motore e scacchiera restano invariati.</string>
+
+    <string name="about_title">Informazioni</string>
+    <string name="about_author">Autore</string>
+    <string name="about_version">Versione</string>
+    <string name="about_license">Licenza</string>
+    <string name="about_repository">Repository</string>
+    <string name="about_local">Tutto gira su questo dispositivo</string>
+    <string name="about_local_desc">Riconoscimento scacchiera, motore e mosse non lasciano mai il telefono. L\'unica chiamata di rete controlla gli aggiornamenti dal repository ufficiale.</string>
+
+    <string name="updates_title">Aggiornamenti</string>
+    <string name="updates_check">Controlla aggiornamenti</string>
+    <string name="updates_checking">Controllo…</string>
+    <string name="updates_current">Hai già l\'ultima versione.</string>
+    <string name="updates_available">La versione %1$s è disponibile.</string>
+    <string name="updates_download">Scarica e installa</string>
+    <string name="updates_install">Installa il download</string>
+    <string name="updates_downloading">Download %1$d%%</string>
+    <string name="updates_error">Impossibile controllare gli aggiornamenti.</string>
+</resources>

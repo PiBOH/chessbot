@@ -1,0 +1,15 @@
+*.iml
+.gradle/
+build/
+local.properties
+.idea/
+.freebuff/
+.DS_Store
+
+# Signing material never belongs in the repository
+keystore.properties
+*.jks
+*.keystore
+
+# Local engine binaries are downloaded by the user
+app/src/main/jniLibs/*/*.so

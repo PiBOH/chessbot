@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ChessBOT</string>
+    <string name="app_tagline">你的本地国际象棋教练</string>
+
+    <string name="accessibility_label">ChessBOT</string>
+    <string name="accessibility_description">读取屏幕上的棋盘并走出建议的一步。一切都在本设备上完成。</string>
+
+    <string name="common_back">返回</string>
+    <string name="common_enable">启用</string>
+    <string name="common_open">打开</string>
+    <string name="common_none">未配置</string>
+    <string name="common_auto">自动</string>
+    <string name="status_ready">就绪</string>
+    <string name="status_missing">缺失</string>
+
+    <string name="home_status">状态</string>
+    <string name="home_projection">屏幕录制</string>
+    <string name="home_accessibility">触摸控制</string>
+    <string name="home_overlay">悬浮栏</string>
+    <string name="home_start">开始对局</string>
+    <string name="home_stop">结束对局</string>
+    <string name="home_running">运行中</string>
+    <string name="home_idle">空闲</string>
+    <string name="home_setup_hint">授予屏幕录制和触摸控制权限，然后打开任意国际象棋应用或网站。</string>
+
+    <string name="category_overlay">悬浮栏</string>
+    <string name="category_settings">对局设置</string>
+    <string name="category_activation">激活</string>
+    <string name="category_language">语言</string>
+    <string name="category_about">关于</string>
+    <string name="category_updates">更新</string>
+
+    <string name="overlay_title">悬浮栏</string>
+    <string name="overlay_auto_move">自动走子</string>
+    <string name="overlay_auto_move_desc">通过触摸服务在棋盘上拖动脉棋子。关闭时只显示提示箭头。</string>
+    <string name="overlay_arrow">提示箭头</string>
+    <string name="overlay_arrow_desc">在棋盘上绘制建议的走法。</string>
+    <string name="overlay_thoughts">引擎思考</string>
+    <string name="overlay_thoughts_desc">在悬浮栏中显示评估、深度和变化。</string>
+    <string name="overlay_turn_you">该你走</string>
+    <string name="overlay_turn_waiting">等待对手</string>
+    <string name="overlay_thinking">思考中</string>
+    <string name="overlay_depth">深度 %1$d</string>
+
+    <string name="settings_title">对局设置</string>
+    <string name="settings_player_color">你执</string>
+    <string name="settings_white">白棋</string>
+    <string name="settings_black">黑棋</string>
+    <string name="settings_depth">搜索深度</string>
+    <string name="settings_depth_desc">深度越高，走法越强，耗电也越多。</string>
+    <string name="settings_engine">引擎</string>
+    <string name="settings_engine_uci">设备上的 UCI 引擎</string>
+    <string name="settings_engine_builtin">内置引擎</string>
+    <string name="settings_engine_note">将 UCI 二进制文件命名为 libstockfish.so 放入 jniLibs 即可使用完整引擎。内置引擎始终可用。</string>
+    <string name="settings_permissions">权限</string>
+    <string name="settings_open_accessibility">触摸控制服务</string>
+    <string name="settings_open_overlay">在其他应用上层显示</string>
+
+    <string name="activation_title">激活</string>
+    <string name="activation_debounce">长按防抖</string>
+    <string name="activation_debounce_desc">助手角色每 1300 毫秒只打开一次悬浮栏，因此长按按钮不会重复打开。</string>
+    <string name="activation_assistant">数字助手</string>
+    <string name="activation_assistant_desc">将 ChessBOT 设为数字助手，即可通过长按导航键启动。</string>
+    <string name="activation_open">助手设置</string>
+    <string name="activation_test">从图标启动</string>
+    <string name="activation_test_desc">手势和已被占用的快捷方式很常见。从图标打开应用始终有效。</string>
+
+    <string name="language_title">语言</string>
+    <string name="language_system">跟随系统</string>
+    <string name="language_note">界面跟随应用语言。引擎和棋盘保持不变。</string>
+
+    <string name="about_title">关于</string>
+    <string name="about_author">作者</string>
+    <string name="about_version">版本</string>
+    <string name="about_license">许可</string>
+    <string name="about_repository">仓库</string>
+    <string name="about_local">一切都在本设备上运行</string>
+    <string name="about_local_desc">棋盘识别、引擎和走法都不会离开手机。唯一的网络请求用于检查官方仓库的更新。</string>
+
+    <string name="updates_title">更新</string>
+    <string name="updates_check">检查更新</string>
+    <string name="updates_checking">检查中…</string>
+    <string name="updates_current">已是最新版本。</string>
+    <string name="updates_available">版本 %1$s 可用。</string>
+    <string name="updates_download">下载并安装</string>
+    <string name="updates_install">安装已下载的版本</string>
+    <string name="updates_downloading">下载中 %1$d%%</string>
+    <string name="updates_error">无法检查更新。</string>
+</resources>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ChessBOT</string>
+    <string name="app_tagline">Ton coach d\'échecs, sur ton écran</string>
+
+    <string name="accessibility_label">ChessBOT</string>
+    <string name="accessibility_description">Lit l\'échiquier à l\'écran et joue le coup suggéré. Tout reste sur cet appareil.</string>
+
+    <string name="common_back">Retour</string>
+    <string name="common_enable">Activer</string>
+    <string name="common_open">Ouvrir</string>
+    <string name="common_none">Non configuré</string>
+    <string name="common_auto">Automatique</string>
+    <string name="status_ready">Prêt</string>
+    <string name="status_missing">Manquant</string>
+
+    <string name="home_status">État</string>
+    <string name="home_projection">Capture d\'écran</string>
+    <string name="home_accessibility">Contrôle tactile</string>
+    <string name="home_overlay">Barre flottante</string>
+    <string name="home_start">Commencer la partie</string>
+    <string name="home_stop">Terminer la partie</string>
+    <string name="home_running">Active</string>
+    <string name="home_idle">En attente</string>
+    <string name="home_setup_hint">Accorde la capture d\'écran et le contrôle tactile, puis ouvre n\'importe quelle appli ou site d\'échecs.</string>
+
+    <string name="category_overlay">Barre flottante</string>
+    <string name="category_settings">Réglages de partie</string>
+    <string name="category_activation">Activation</string>
+    <string name="category_language">Langue</string>
+    <string name="category_about">À propos</string>
+    <string name="category_updates">Mises à jour</string>
+
+    <string name="overlay_title">Barre flottante</string>
+    <string name="overlay_auto_move">Jouer les coups automatiquement</string>
+    <string name="overlay_auto_move_desc">Glisse la pièce sur l\'échiquier via le service tactile. Désactivé, seule la flèche d\'aide apparaît.</string>
+    <string name="overlay_arrow">Flèche d\'aide</string>
+    <string name="overlay_arrow_desc">Dessine le coup suggéré au-dessus de l\'échiquier.</string>
+    <string name="overlay_thoughts">Réflexions du moteur</string>
+    <string name="overlay_thoughts_desc">Affiche l\'évaluation, la profondeur et la variante dans la barre flottante.</string>
+    <string name="overlay_turn_you">À toi de jouer</string>
+    <string name="overlay_turn_waiting">En attente de l\'adversaire</string>
+    <string name="overlay_thinking">Réflexion</string>
+    <string name="overlay_depth">profondeur %1$d</string>
+
+    <string name="settings_title">Réglages de partie</string>
+    <string name="settings_player_color">Tu joues les</string>
+    <string name="settings_white">Blancs</string>
+    <string name="settings_black">Noirs</string>
+    <string name="settings_depth">Profondeur de recherche</string>
+    <string name="settings_depth_desc">Plus de profondeur, ce sont des coups plus forts et plus de batterie consommée.</string>
+    <string name="settings_engine">Moteur</string>
+    <string name="settings_engine_uci">Moteur UCI sur l\'appareil</string>
+    <string name="settings_engine_builtin">Moteur intégré</string>
+    <string name="settings_engine_note">Place un binaire UCI dans jniLibs sous le nom libstockfish.so pour utiliser le moteur complet. Le moteur intégré fonctionne toujours.</string>
+    <string name="settings_permissions">Autorisations</string>
+    <string name="settings_open_accessibility">Service de contrôle tactile</string>
+    <string name="settings_open_overlay">Afficher au-dessus des autres applis</string>
+
+    <string name="activation_title">Activation</string>
+    <string name="activation_debounce">Anti-rebond de l\'appui long</string>
+    <string name="activation_debounce_desc">Le rôle d\'assistant ouvre la barre une fois toutes les 1300 ms, pour qu\'un bouton maintenu ne l\'ouvre pas deux fois.</string>
+    <string name="activation_assistant">Assistant numérique</string>
+    <string name="activation_assistant_desc">Définis ChessBOT comme assistant numérique pour la lancer par un appui long sur le bouton de navigation.</string>
+    <string name="activation_open">Réglages de l\'assistant</string>
+    <string name="activation_test">Lancement par l\'icône</string>
+    <string name="activation_test_desc">Les gestes et les raccourcis occupés sont courants. Ouvrir l\'appli par son icône fonctionne toujours.</string>
+
+    <string name="language_title">Langue</string>
+    <string name="language_system">Langue du système</string>
+    <string name="language_note">L\'interface suit la langue de l\'appli. Le moteur et l\'échiquier ne changent pas.</string>
+
+    <string name="about_title">À propos</string>
+    <string name="about_author">Auteur</string>
+    <string name="about_version">Version</string>
+    <string name="about_license">Licence</string>
+    <string name="about_repository">Dépôt</string>
+    <string name="about_local">Tout tourne sur cet appareil</string>
+    <string name="about_local_desc">La reconnaissance de l\'échiquier, le moteur et les coups ne quittent jamais le téléphone. Le seul appel réseau vérifie les mises à jour du dépôt officiel.</string>
+
+    <string name="updates_title">Mises à jour</string>
+    <string name="updates_check">Rechercher des mises à jour</string>
+    <string name="updates_checking">Vérification…</string>
+    <string name="updates_current">Tu as la dernière version.</string>
+    <string name="updates_available">La version %1$s est disponible.</string>
+    <string name="updates_download">Télécharger et installer</string>
+    <string name="updates_install">Installer le téléchargement</string>
+    <string name="updates_downloading">Téléchargement %1$d%%</string>
+    <string name="updates_error">Impossible de vérifier les mises à jour.</string>
+</resources>
