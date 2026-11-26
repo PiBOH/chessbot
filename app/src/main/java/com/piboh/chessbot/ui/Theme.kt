@@ -1,50 +1,49 @@
 package com.piboh.chessbot.ui
 
-import androidx.compose.material3.LocalContentColor
+import android.os.Build
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
 
-val Ink = Color(0xFF07070A)
+/**
+ * Brand accent, still used by the overlay arrow and bar, which keep their own look over the game.
+ * Everything else takes its colours from [MaterialTheme.colorScheme].
+ */
 val Accent = Color(0xFFA897FF)
 val Mint = Color(0xFF6FE7C2)
-val TextPrimary = Color(0xFFF5F5F7)
-val TextSecondary = Color(0xB8F5F5F7)
-val TextTertiary = Color(0x8AF5F5F7)
-val ColorWarning = Color(0xFFFF9B9B)
+val ColorWarning = Color(0xFFFFB4AB)
 
-private val Scheme = darkColorScheme(
-    primary = Accent,
-    onPrimary = Color(0xFF170F2C),
-    secondary = Mint,
-    onSecondary = Color(0xFF04201A),
-    background = Ink,
-    onBackground = TextPrimary,
-    surface = Color(0xFF121218),
-    onSurface = TextPrimary,
-    surfaceVariant = Color(0xFF1A1A22),
-    onSurfaceVariant = TextSecondary,
-)
+val TextPrimary: Color
+    @Composable get() = MaterialTheme.colorScheme.onSurface
 
-private val AppTypography = Typography(
-    displaySmall = TextStyle(fontSize = 34.sp, lineHeight = 38.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.6).sp),
-    headlineSmall = TextStyle(fontSize = 26.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.4).sp),
-    titleMedium = TextStyle(fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold),
-    bodyMedium = TextStyle(fontSize = 15.sp, lineHeight = 21.sp),
-    bodySmall = TextStyle(fontSize = 13.sp, lineHeight = 18.sp),
-    labelMedium = TextStyle(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.4.sp),
-)
+val TextSecondary: Color
+    @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
 
+val TextTertiary: Color
+    @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+
+/**
+ * Material 3 with the wallpaper palette on Android 12+, and the baseline Material palette on
+ * Android 8.0–11, where dynamic colour does not exist yet.
+ */
 @Composable
 fun ChessBotTheme(content: @Composable () -> Unit) {
-    // MaterialTheme does not provide a content colour, and the platform default is black.
-    CompositionLocalProvider(LocalContentColor provides TextPrimary) {
-        MaterialTheme(colorScheme = Scheme, typography = AppTypography, content = content)
+    val dark = isSystemInDarkTheme()
+    val context = LocalContext.current
+    val scheme: ColorScheme = when {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+            if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+
+        dark -> darkColorScheme()
+        else -> lightColorScheme()
     }
+    MaterialTheme(colorScheme = scheme, typography = Typography(), content = content)
 }

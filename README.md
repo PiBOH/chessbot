@@ -86,8 +86,10 @@ It is a native Android app written in **Kotlin** and **Jetpack Compose**, target
 <td width="50%">
 
 ### 🪟 Floating bar
-- A compact glass pill with evaluation, depth and the engine variation.
-- Live state: *your move*, *waiting for the opponent*, *thinking*.
+- A compact pill with evaluation, depth and the engine variation, modelled on the Gemini overlay.
+- **Movable:** drag it anywhere on the screen; it opens at the top so it never covers a game's
+  bottom buttons, and it stays inside the screen when you let go.
+- Live state: *your move*, *waiting for the opponent*, *thinking*, *looking for the board*.
 - Start and stop a match from the launcher, or use the app as the digital assistant.
 
 </td>
@@ -128,6 +130,30 @@ It is a native Android app written in **Kotlin** and **Jetpack Compose**, target
 
 > Requires **Android 8.0 (API 26)** or newer.
 
+Prefer a terminal, or does your ROM hide the accessibility list? The [adb guide](docs/README.md) walks
+through it step by step: [turn on USB debugging](docs/adb.md#usb-debug), [install ChessBOT from the
+computer](docs/adb.md#install-app), [grant the permissions](docs/adb.md#permissions) and [read the
+recognition log](docs/adb.md#read-log). It is translated into every app language and readable inside
+the app (**About → tap the logo**).
+
+### About Play Protect and "harmful app" warnings
+
+ChessBOT uses screen capture and the accessibility service, and it is installed from GitHub instead
+of a store. Android 13 and newer therefore treat it as a **restricted setting**, and some builds also
+show a Play Protect or "app may be harmful" note. This is expected for any side-loaded app that can
+see the screen; it is not a detection of malware, and the app is open source, so every line can be
+checked here. What helps:
+
+- **Android 13+:** *App info → ⋮ → Allow restricted settings*, then enable the touch service.
+  ChessBOT links straight to that page from **Game settings → App info**.
+- Install the signed `ChessBOT.apk` from this repository only, and compare its SHA-256 with the one
+  published in the release notes.
+- Keep the app up to date: the release is signed with the same key every time, so updates install
+  over the previous version.
+
+There is no way to remove the side-load warning while keeping the app outside Google Play, and
+publishing to Play would ban screen-analysis of other apps. That trade-off is why the app ships here.
+
 ---
 
 ## 🛠️ Build from source
@@ -149,26 +175,8 @@ cd chessbot
 ./gradlew :app:assembleRelease
 ```
 
-The APK is written to `app/build/outputs/apk/`. Release signing reads `keystore.properties` in the
-repository root, or the same values from the environment:
-
-```properties
-storeFile=keystore/chessbot-release.jks
-storePassword=your_store_password
-keyAlias=chessbot
-keyPassword=your_key_password
-```
-
-```bash
-export KEYSTORE_PATH="$PWD/keystore/chessbot-release.jks"
-export KEYSTORE_PASSWORD="your_store_password"
-export KEY_ALIAS="chessbot"
-export KEY_PASSWORD="your_key_password"
-./gradlew :app:assembleRelease
-```
-
-The optional UCI engine is not shipped: build it for Android and place it at
-`app/src/main/jniLibs/<abi>/libstockfish.so` (binaries are gitignored).
+The APK is written to `app/build/outputs/apk/`. The release build needs the signing material
+(keystore and passwords): keep it outside the repository and never commit it.
 
 ---
 
@@ -224,12 +232,15 @@ app/src/main/java/com/piboh/chessbot/
 ├── overlay/                   # Floating bar and guide arrow
 ├── assistant/                 # VoiceInteractionService for the assistant role
 ├── update/                    # GitHub release check and APK install
-└── ui/                        # Theme, glass components, screens
+└── ui/                        # Material 3 theme, components and screens (dynamic colour)
 
 .github/workflows/
 └── auto-release.yml           # Tests, signed APK (debug as fallback), tag and GitHub release
 
+docs/                          # adb guide in every app language (index: docs/README.md)
 AGENTS.md                      # Architecture, conventions and rules
+CONTRIBUTING.md                # Build, code rules and review times
+SECURITY.md                    # Vulnerability reporting policy
 CHANGELOG.md                   # Public release notes
 CHANGELOG.dev.md               # Technical notes and known limits
 ```
@@ -247,7 +258,8 @@ adb shell am instrument -w com.piboh.chessbot.test/androidx.test.runner.AndroidJ
 ```
 
 The instrumented test covers capture → recognition → move on a rendered board that is deliberately
-off centre, and needs a device or emulator.
+off centre, and needs a device or emulator. On a real phone, [`adb logcat -s ChessBOT`](docs/adb.md#read-log)
+prints what was read from the screen.
 
 ---
 
@@ -266,7 +278,14 @@ app's private settings.
 - Board detection is axis-aligned: perspective boards, boards cut by the screen edge or covered by an
   overlay fall back to the centred scan.
 - Castling rights and en passant are not recognised, so the FEN always carries `-` for both.
-- The first move is assumed to be White's.
+- **Piece sets:** colour and type are read from the shape of the piece inside its square. Flat 2D sets
+  (Neo, Classic, Alpha on chess.com, the default Lichess sets) are the supported ones; decorative 3D
+  or heavily shaded sets can confuse the piece type and the position is rejected instead of played.
+  If the bar keeps saying *looking for the board*, switch to a flat piece set in the chess app.
+- The overlay is drawn by the app itself, so a board hidden behind the floating bar cannot be read:
+  drag the bar away from the board.
+- Aggressive ROMs (many Chinese and ZTE builds) kill background apps during a game: exempt ChessBOT
+  from battery optimisation with the **Battery** row on the home screen.
 - Recognition, gesture timing and the overlay are calibrated on real screens; report the device and
   the chess app you used in an issue if something drifts.
 
@@ -293,6 +312,9 @@ Released under the [MIT License](LICENSE).
 ### Community & support
 
 Report bugs, propose features or contribute code on GitHub.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request and [SECURITY.md](SECURITY.md)
+for vulnerabilities. Issues and pull requests are answered within about a month; anything still open
+after that is closed as *wontfix* and can be reopened with new information.
 
 <a href="https://github.com/PiBOH/chessbot/issues/new/choose">
  <img src="https://img.shields.io/badge/Report%20a%20bug-EF4444?style=for-the-badge&logo=github&logoColor=white" alt="Report a bug">

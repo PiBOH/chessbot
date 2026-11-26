@@ -1,6 +1,7 @@
 package com.piboh.chessbot.vision
 
 import android.graphics.Bitmap
+import android.util.Log
 import com.piboh.chessbot.core.BoardGeometry
 import com.piboh.chessbot.engine.chess.BLACK
 import com.piboh.chessbot.engine.chess.PieceType
@@ -49,8 +50,16 @@ class BoardRecognizer(private val maxSide: Int = 960) {
             }
         }
         val fen = fenOf(squares, whiteToMove)
-        val position = Position.fromFen(fen) ?: return null
-        if (position.legalMoves().isEmpty()) return null
+        Log.d("ChessBOT", "grid=$grid flipped=$flipped fen=$fen")
+        val position = Position.fromFen(fen)
+        if (position == null) {
+            Log.d("ChessBOT", "fen rejected")
+            return null
+        }
+        if (position.legalMoves().isEmpty()) {
+            Log.d("ChessBOT", "no legal moves")
+            return null
+        }
 
         val scale = source.width.toFloat() / bitmap.width
         return RecognizedBoard(
@@ -145,11 +154,31 @@ class BoardRecognizer(private val maxSide: Int = 960) {
 
     private fun readSquares(image: GrayImage, grid: Grid): IntArray {
         val squares = IntArray(64)
+        // Piece colour cannot be judged against the square under it: a white piece on a light square
+        // is darker than the square, which used to flip the colour on every other column. The two
+        // square colours give the board's own mid-tone, and pieces are compared to that.
+        val parity = FloatArray(2)
+        val counts = IntArray(2)
+        val bases = FloatArray(64)
         for (row in 0..7) {
             for (col in 0..7) {
                 val left = grid.left + col * grid.cellX
                 val top = grid.top + row * grid.cellY
-                squares[row * 8 + col] = classifyCell(image, left, top, grid.cellX, grid.cellY)
+                val base = cellBase(image, left, top, grid.cellX, grid.cellY)
+                bases[row * 8 + col] = base
+                val index = (row + col) % 2
+                parity[index] += base
+                counts[index]++
+            }
+        }
+        val mid = (parity[0] / counts[0].coerceAtLeast(1) + parity[1] / counts[1].coerceAtLeast(1)) / 2f
+        for (row in 0..7) {
+            for (col in 0..7) {
+                val left = grid.left + col * grid.cellX
+                val top = grid.top + row * grid.cellY
+                squares[row * 8 + col] = classifyCell(
+                    image, left, top, grid.cellX, grid.cellY, bases[row * 8 + col], mid,
+                )
             }
         }
         return squares
@@ -193,8 +222,15 @@ class BoardRecognizer(private val maxSide: Int = 960) {
         return sum / 4f
     }
 
-    private fun classifyCell(image: GrayImage, left: Float, top: Float, cellX: Float, cellY: Float): Int {
-        val base = cellBase(image, left, top, cellX, cellY)
+    private fun classifyCell(
+        image: GrayImage,
+        left: Float,
+        top: Float,
+        cellX: Float,
+        cellY: Float,
+        base: Float,
+        boardMid: Float,
+    ): Int {
         val insetX = cellX * INSET
         val insetY = cellY * INSET
         val spanX = cellX - 2f * insetX
@@ -204,6 +240,7 @@ class BoardRecognizer(private val maxSide: Int = 960) {
         var count = 0
         var deviating = 0
         var sum = 0f
+        var pieceSum = 0f
         var minX = Float.MAX_VALUE
         var maxX = -1f
         var minY = Float.MAX_VALUE
@@ -219,6 +256,7 @@ class BoardRecognizer(private val maxSide: Int = 960) {
                 count++
                 if (abs(luma - base) > DEVIATION) {
                     deviating++
+                    pieceSum += luma
                     if (x < minX) minX = x
                     if (x > maxX) maxX = x
                     if (y < minY) minY = y
@@ -245,7 +283,10 @@ class BoardRecognizer(private val maxSide: Int = 960) {
             ratio > 0.5f -> PieceType.ROOK
             else -> PieceType.KNIGHT
         }
-        val color = if (mean > base) WHITE else BLACK
+        // Only the pixels that differ from the square are the piece: averaging the whole cell dragged
+        // a white pawn's colour towards the dark square under it.
+        val pieceMean = if (deviating > 0) pieceSum / deviating else mean
+        val color = if (pieceMean > boardMid) WHITE else BLACK
         return pieceCode(type, color)
     }
 

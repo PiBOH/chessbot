@@ -98,4 +98,13 @@
     <string name="engine_binary_working">Загрузка…</string>
     <string name="engine_binary_ready">Бинарник готов</string>
     <string name="engine_binary_failed">Ошибка загрузки</string>
+    <string name="settings_open_app_info">Сведения о приложении</string>
+    <string name="settings_app_info_help">Android блокирует службу касаний для приложений, установленных не из магазина, пока вы не разрешите ограниченные настройки: Сведения о приложении, меню ⋮, затем Разрешить ограниченные настройки.</string>
+    <string name="engine_test">Проверить движок</string>
+    <string name="engine_test_running">Проверка…</string>
+    <string name="engine_test_ok">Движок ответил: %1$s</string>
+    <string name="engine_test_failed">Нет ответа. Проверьте URL, имя модели и запущен ли сервер.</string>
+    <string name="home_battery">Батарея</string>
+    <string name="overlay_searching">Ищу доску</string>
+    <string name="docs_title">Руководство adb</string>
 </resources>

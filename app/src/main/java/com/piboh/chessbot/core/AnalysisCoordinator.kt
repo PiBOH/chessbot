@@ -3,6 +3,7 @@ package com.piboh.chessbot.core
 import android.content.Context
 import android.graphics.Bitmap
 import android.os.SystemClock
+import android.util.Log
 import com.piboh.chessbot.accessibility.MoveGestureDriver
 import com.piboh.chessbot.data.Settings
 import com.piboh.chessbot.engine.EngineConfig
@@ -67,7 +68,12 @@ class AnalysisCoordinator(private val context: Context) {
 
         val recognized = withContext(Dispatchers.Default) {
             recognizer.recognize(frame, settings.playerColor == BLACK, sideToMove)
-        } ?: return
+        }
+        if (recognized == null) {
+            Log.d(TAG, "no board in ${frame.width}x${frame.height}")
+            return
+        }
+        Log.d(TAG, "board ${recognized.fen} flipped=${recognized.geometry.flipped} conf=${recognized.confidence}")
         // The pieces at the bottom of the screen are the player's, whatever the setting says.
         val playerIsWhite = !recognized.geometry.flipped
 
@@ -105,6 +111,7 @@ class AnalysisCoordinator(private val context: Context) {
         SessionBus.board.value = recognized.geometry
 
         val ourTurn = sideToMove == playerIsWhite
+        Log.d(TAG, "turn=${if (sideToMove) "w" else "b"} playerIsWhite=$playerIsWhite ourTurn=$ourTurn")
         SessionBus.ourTurn.value = ourTurn
         pendingMove = null
         if (!ourTurn) {
@@ -118,6 +125,7 @@ class AnalysisCoordinator(private val context: Context) {
         SessionBus.thought.value = EngineThought(engineName = AppGraph.engine.engineLabel, thinking = true)
         val config = EngineConfig(settings.engineMode, settings.apiUrl, settings.apiModel, settings.apiKey)
         val thought = withContext(Dispatchers.Default) { AppGraph.engine.analyse(fen, settings.depth, config) }
+        Log.d(TAG, "move=${thought.bestMove} from=${thought.engineName} depth=${thought.depth}")
         SessionBus.thought.value = thought
         SessionBus.status.value = MatchStatus.CAPTURING
 
@@ -160,6 +168,7 @@ class AnalysisCoordinator(private val context: Context) {
     }
 
     private companion object {
+        const val TAG = "ChessBOT"
         const val LINKED_HITS = 3
         const val UNLINKED_HITS = 6
         const val RETRY_MS = 2_500L

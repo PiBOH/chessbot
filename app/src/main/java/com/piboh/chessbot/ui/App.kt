@@ -3,18 +3,15 @@ package com.piboh.chessbot.ui
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import com.piboh.chessbot.data.Settings
 import com.piboh.chessbot.update.UpdateInfo
 import com.piboh.chessbot.update.UpdateState
@@ -33,6 +30,8 @@ fun ChessBotApp(
     onEnableCapture: () -> Unit,
     onEnableAccessibility: () -> Unit,
     onEnableOverlay: () -> Unit,
+    onEnableBattery: () -> Unit,
+    onOpenAppInfo: () -> Unit,
     onOpenAssistant: () -> Unit,
     onOpenRepository: () -> Unit,
     onCheckUpdates: () -> Unit,
@@ -43,12 +42,9 @@ fun ChessBotApp(
     BackHandler(enabled = screen != Screen.Home) { screen = Screen.Home }
     val back: () -> Unit = { screen = Screen.Home }
 
-    Box(
-        Modifier
-            .fillMaxSize()
-            // Neutral studio backdrop: the glass panes take their light from it, not from a tint.
-            .background(Brush.verticalGradient(listOf(Color(0xFF191920), Ink, Color(0xFF050507))))
-            .safeDrawingPadding(),
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background,
     ) {
         Crossfade(targetState = screen, animationSpec = tween(180), label = "screen") { target ->
             when (target) {
@@ -61,6 +57,7 @@ fun ChessBotApp(
                     onEnableCapture = onEnableCapture,
                     onEnableAccessibility = onEnableAccessibility,
                     onEnableOverlay = onEnableOverlay,
+                    onEnableBattery = onEnableBattery,
                 )
 
                 Screen.Overlay -> OverlaySettingsScreen(settings, onUpdateSettings, back)
@@ -72,12 +69,20 @@ fun ChessBotApp(
                     onUpdate = onUpdateSettings,
                     onEnableAccessibility = onEnableAccessibility,
                     onEnableOverlay = onEnableOverlay,
+                    onOpenAppInfo = onOpenAppInfo,
                     onBack = back,
                 )
 
                 Screen.Activation -> ActivationScreen(onOpenAssistant, back)
                 Screen.Language -> LanguageScreen(back)
-                Screen.About -> AboutScreen(onOpenRepository, onOpenLicense = { screen = Screen.License }, back)
+                Screen.About -> AboutScreen(
+                    onOpenRepository = onOpenRepository,
+                    onOpenLicense = { screen = Screen.License },
+                    onOpenDocs = { screen = Screen.Docs },
+                    onBack = back,
+                )
+
+                Screen.Docs -> DocsScreen(back)
                 Screen.License -> LicenseScreen(back)
                 Screen.Updates -> UpdatesScreen(updateState, onCheckUpdates, onDownloadUpdate, onInstallUpdate, back)
             }

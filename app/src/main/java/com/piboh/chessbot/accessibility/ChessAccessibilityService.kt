@@ -1,7 +1,9 @@
 package com.piboh.chessbot.accessibility
 
 import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.AccessibilityServiceInfo
 import android.accessibilityservice.GestureDescription
+import android.view.accessibility.AccessibilityManager
 import android.content.ComponentName
 import android.content.Context
 import android.graphics.Path
@@ -58,13 +60,19 @@ class ChessAccessibilityService : AccessibilityService() {
         var instance: ChessAccessibilityService? = null
             private set
 
+        /**
+         * Asks the accessibility manager instead of reading the secure setting: some ROMs strip that
+         * value for apps that installed themselves, which made the status read "missing" while the
+         * service was actually enabled.
+         */
         fun isEnabled(context: Context): Boolean {
-            val expected = ComponentName(context, ChessAccessibilityService::class.java).flattenToString()
-            val enabled = Settings.Secure.getString(
-                context.contentResolver,
-                Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
-            ).orEmpty()
-            return enabled.split(':').any { it.equals(expected, ignoreCase = true) }
+            val manager = context.getSystemService(AccessibilityManager::class.java) ?: return false
+            val expected = ComponentName(context, ChessAccessibilityService::class.java)
+            return manager.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK)
+                .any { service ->
+                    val info = service.resolveInfo?.serviceInfo ?: return@any false
+                    ComponentName(info.packageName, info.name) == expected
+                }
         }
 
         fun settingsIntent(): android.content.Intent =

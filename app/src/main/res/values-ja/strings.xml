@@ -98,4 +98,13 @@
     <string name="engine_binary_working">ダウンロード中…</string>
     <string name="engine_binary_ready">バイナリ準備完了</string>
     <string name="engine_binary_failed">ダウンロード失敗</string>
+    <string name="settings_open_app_info">アプリ情報</string>
+    <string name="settings_app_info_help">ストア以外からインストールしたアプリでは、制限付き設定を許可するまで Android がタッチサービスをブロックします：アプリ情報、⋮ メニュー、制限付き設定を許可。</string>
+    <string name="engine_test">エンジンをテスト</string>
+    <string name="engine_test_running">テスト中…</string>
+    <string name="engine_test_ok">エンジンの応答：%1$s</string>
+    <string name="engine_test_failed">応答がありません。URL、モデル名、サーバーの起動を確認してください。</string>
+    <string name="home_battery">バッテリー</string>
+    <string name="overlay_searching">盤を探しています</string>
+    <string name="docs_title">adb ガイド</string>
 </resources>

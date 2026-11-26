@@ -18,7 +18,7 @@ fun LicenseScreen(onBack: () -> Unit) {
         context.resources.openRawResource(R.raw.license).bufferedReader().use { it.readText() }
     }
     ScreenScaffold(stringResource(R.string.about_license), onBack) {
-        GlassGroup {
+        SettingsCard {
             Text(
                 text = license.trim(),
                 style = MaterialTheme.typography.bodySmall,

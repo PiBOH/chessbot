@@ -1,11 +1,9 @@
 package com.piboh.chessbot
 
 import android.content.Intent
-import android.graphics.Color
 import android.media.projection.MediaProjectionManager
 import android.os.Bundle
 import android.provider.Settings
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -29,7 +27,9 @@ import com.piboh.chessbot.data.Settings as AppSettings
 import com.piboh.chessbot.overlay.OverlayService
 import com.piboh.chessbot.ui.ChessBotApp
 import com.piboh.chessbot.ui.ChessBotTheme
-import com.piboh.chessbot.ui.accessibilityIntent
+import com.piboh.chessbot.ui.accessibilityIntents
+import com.piboh.chessbot.ui.appDetailsIntent
+import com.piboh.chessbot.ui.batteryIntent
 import com.piboh.chessbot.ui.assistantIntent
 import com.piboh.chessbot.ui.overlayIntent
 import com.piboh.chessbot.ui.readPermissions
@@ -58,10 +58,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-        )
+        // The bar icons follow the light or dark Material theme instead of always being white.
+        enableEdgeToEdge()
         setContent {
             ChessBotTheme {
                 val context = LocalContext.current
@@ -91,13 +89,15 @@ class MainActivity : AppCompatActivity() {
                     permissions = permissions.copy(capture = running),
                     running = running,
                     settings = settings,
-                    engineLabel = remember { AppGraph.engine.engineLabel },
+                    engineLabel = AppGraph.engine.engineLabel,
                     updateState = updateState,
                     onUpdateSettings = { updated -> scope.launch { AppGraph.settings.save(updated) } },
                     onStart = ::startMatch,
                     onStop = { OverlayService.stop(this) },
                     onEnableCapture = ::requestCapture,
-                    onEnableAccessibility = { open(accessibilityIntent(context)) },
+                    onEnableAccessibility = { openFirst(accessibilityIntents(context)) },
+                    onEnableBattery = { open(batteryIntent(context)) },
+                    onOpenAppInfo = { open(appDetailsIntent(context)) },
                     onEnableOverlay = { open(overlayIntent(context)) },
                     onOpenAssistant = { open(assistantIntent()) },
                     onOpenRepository = { open(repositoryIntent()) },
@@ -140,7 +140,10 @@ class MainActivity : AppCompatActivity() {
         projectionLauncher.launch(manager.createScreenCaptureIntent())
     }
 
-    private fun open(intent: Intent) {
-        runCatching { startActivity(intent) }
+    private fun open(intent: Intent): Boolean = runCatching { startActivity(intent) }.isSuccess
+
+    /** A page that does not exist on this build throws SecurityException: try the next one. */
+    private fun openFirst(intents: List<Intent>) {
+        intents.any { open(it) }
     }
 }

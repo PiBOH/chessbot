@@ -98,4 +98,13 @@
     <string name="engine_binary_working">डाउनलोड हो रहा है…</string>
     <string name="engine_binary_ready">बाइनरी तैयार</string>
     <string name="engine_binary_failed">डाउनलोड विफल</string>
+    <string name="settings_open_app_info">ऐप जानकारी</string>
+    <string name="settings_app_info_help">स्टोर के बाहर से इंस्टॉल किए गए ऐप्स के टच सेवा को Android तब तक ब्लॉक करता है जब तक आप प्रतिबंधित सेटिंग्स की अनुमति नहीं देते: ऐप जानकारी, ⋮ मेनू, फिर प्रतिबंधित सेटिंग्स की अनुमति दें।</string>
+    <string name="engine_test">इंजन जाँचें</string>
+    <string name="engine_test_running">जाँच हो रही है…</string>
+    <string name="engine_test_ok">इंजन ने उत्तर दिया: %1$s</string>
+    <string name="engine_test_failed">कोई उत्तर नहीं। URL, मॉडल नाम और सर्वर चालू होना जाँचें।</string>
+    <string name="home_battery">बैटरी</string>
+    <string name="overlay_searching">बोर्ड खोज रहा हूँ</string>
+    <string name="docs_title">adb गाइड</string>
 </resources>

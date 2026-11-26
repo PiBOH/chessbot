@@ -44,5 +44,6 @@ object SessionBus {
         ourTurn.value = false
         hint.value = null
         fen.value = ""
+        board.value = null
     }
 }

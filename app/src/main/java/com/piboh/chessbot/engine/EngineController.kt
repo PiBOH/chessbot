@@ -22,6 +22,18 @@ class EngineController(private val context: Context) {
 
     val engineLabel: String get() = if (localBinary() != null) "uci" else FallbackEngine.name
 
+    /** Answers only if the selected engine really replied; a silent fallback would hide the failure. */
+    suspend fun probe(config: EngineConfig): EngineThought? = mutex.withLock {
+        when (config.mode) {
+            EngineConfig.MODE_API -> ApiEngine.analyse(TEST_FEN, config)
+            EngineConfig.MODE_UCI -> localBinary()?.let { binary ->
+                runCatching { engineFor(binary).analyse(TEST_FEN, 8) }.getOrNull()
+            }
+
+            else -> FallbackEngine.analyse(TEST_FEN, 6)
+        }
+    }
+
     suspend fun analyse(fen: String, depth: Int, config: EngineConfig): EngineThought = mutex.withLock {
         if (config.mode == EngineConfig.MODE_API) {
             ApiEngine.analyse(fen, config)?.let { return@withLock it }
@@ -63,5 +75,9 @@ class EngineController(private val context: Context) {
         uci?.close()
         uci = null
         uciPath = null
+    }
+
+    private companion object {
+        const val TEST_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
     }
 }

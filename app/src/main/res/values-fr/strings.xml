@@ -98,4 +98,13 @@
     <string name="engine_binary_working">Téléchargement…</string>
     <string name="engine_binary_ready">Binaire prêt</string>
     <string name="engine_binary_failed">Échec du téléchargement</string>
+    <string name="settings_open_app_info">Infos de l’app</string>
+    <string name="settings_app_info_help">Android bloque le service tactile des apps installées hors boutique jusqu’à ce que vous autorisiez les paramètres restreints : Infos de l’app, menu ⋮, puis Autoriser les paramètres restreints.</string>
+    <string name="engine_test">Tester le moteur</string>
+    <string name="engine_test_running">Test en cours…</string>
+    <string name="engine_test_ok">Le moteur a répondu : %1$s</string>
+    <string name="engine_test_failed">Aucune réponse. Vérifiez l’URL, le nom du modèle et que le serveur fonctionne.</string>
+    <string name="home_battery">Batterie</string>
+    <string name="overlay_searching">Recherche du plateau</string>
+    <string name="docs_title">Guide adb</string>
 </resources>

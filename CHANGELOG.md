@@ -5,6 +5,34 @@ SemVer and always match `version.txt`.
 
 ## [Unreleased]
 
+### Added
+
+- The whole interface is Material 3: colour taken from the wallpaper on Android 12+ (Android 8–11 use
+  the baseline palette), cards with large rounded shapes, Material chips, buttons, sliders and a top
+  app bar on every screen. The floating bar is the only surface with its own look.
+- The adb guide in all fourteen languages under [`docs/`](docs/README.md), also readable **inside the
+  app**: **About → tap the logo** opens it in the app language.
+- **Battery** row on the home screen to exempt ChessBOT from battery optimisation, and **App info** in
+  the game settings for the Android 13 “Allow restricted settings” step.
+- **Test engine** in the engine screen: a URL is normalised and a probe position is sent before a match.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`SECURITY.md`](SECURITY.md), with a one-month response
+  window.
+
+### Changed
+
+- The floating bar opens at the top of the screen, follows the finger when dragged and stays inside the
+  screen, so it never covers a game’s bottom buttons.
+- The bar says **Looking for the board** until a board is found, instead of waiting for an opponent.
+- Board detection finds boards that touch the screen edges, as chess.com’s does.
+- Piece colour is compared with the board’s mid-tone rather than the square under the piece, so white
+  pieces are no longer read as black on the light squares.
+
+### Fixed
+
+- The move turn is taken from the position read on the board: playing White no longer waits for an
+  opponent who has not moved.
+- The touch service is reported as enabled again on ROMs that do not expose the accessibility setting.
+
 ## [0.2.0-nightly] - 2026-11-26
 
 ### Added

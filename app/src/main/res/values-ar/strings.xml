@@ -98,4 +98,13 @@
     <string name="engine_binary_working">جارٍ التنزيل…</string>
     <string name="engine_binary_ready">الملف جاهز</string>
     <string name="engine_binary_failed">فشل التنزيل</string>
+    <string name="settings_open_app_info">معلومات التطبيق</string>
+    <string name="settings_app_info_help">يحظر Android خدمة اللمس للتطبيقات المثبتة خارج المتجر حتى تسمح بالإعدادات المقيدة: معلومات التطبيق، قائمة ⋮، ثم السماح بالإعدادات المقيدة.</string>
+    <string name="engine_test">اختبار المحرك</string>
+    <string name="engine_test_running">جارٍ الاختبار…</string>
+    <string name="engine_test_ok">رد المحرك: %1$s</string>
+    <string name="engine_test_failed">لا يوجد رد. تحقق من عنوان URL واسم الطراز وأن الخادم يعمل.</string>
+    <string name="home_battery">البطارية</string>
+    <string name="overlay_searching">أبحث عن الرقعة</string>
+    <string name="docs_title">دليل adb</string>
 </resources>

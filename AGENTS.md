@@ -63,8 +63,24 @@ Services talk through `SessionBus` only. No service holds a reference to another
   error message, no accessibility description, no notification, no test string. The id exists only in
   `build.gradle.kts`, `AndroidManifest.xml`, XML service metadata and `package` declarations.
 - Name the app `ChessBOT`, author `PiBOH`, repository `https://github.com/PiBOH/chessbot`.
-- UI follows the Apple Human Interface Guidelines: large titles, grouped inset cards, generous
-  spacing, one accent color, translucent "liquid glass" surfaces, motion that explains state.
+- **Material 3 everywhere, except the floating overlay.** The app is a Material 3 app: dynamic
+  colour on Android 12+ (`dynamicLightColorScheme`/`dynamicDarkColorScheme`) and the baseline schemes
+  on Android 8–11, `Scaffold` + `TopAppBar` for screens, `Card` with `MaterialTheme.shapes.extraLarge`
+  for grouped settings, `FilterChip` for segmented choices, `Button`/`Switch`/`Slider` as they come,
+  one accent from `colorScheme.primary`. Take Pixel apps as the reference. Do not add custom glass,
+  gradients or hand-drawn surfaces to a screen: `ui/Glass.kt` is kept for `OverlayService` only.
+- The overlay bar is the one exception: a movable pill in the spirit of the Gemini overlay. It opens
+  at the top of the screen (never over a game's bottom buttons), follows the finger when dragged,
+  clamps to the visible area, and only an actual drag moves it — taps still reach its buttons.
+- Icons are Material Symbols (`androidx.compose.material:material-icons-extended`), never text glyphs
+  such as `♜` or `◈`. R8 keeps only the icons a screen references.
+- Dark and light both work: no hard-coded dark backgrounds, no white-only text. Colours come from
+  `MaterialTheme.colorScheme` (`onSurface`, `onSurfaceVariant`, `surfaceContainer`, `outlineVariant`).
+- The documentation page is the one hidden screen: `About → tap the logo` opens `DocsScreen`, which
+  loads `res/raw/adb_<language>.md` for the app language and renders it with `ui/Markdown.kt`
+  (headings, lists, code, quotes, rules, tables; inline bold/italic/code/links/strike; the HTML tags
+  that can appear in a translation, with every unknown tag stripped). Add a Markdown feature there
+  before using it in `docs/`, and cover it in `MarkdownTest`.
 
 ## Version and changelog are one unit
 
@@ -103,6 +119,22 @@ axes and the nine square boundaries are fitted by least squares, so the board ca
 screen. `BoardRecognizer.centredGrid` is only the fallback for boards cut by the screen edge or covered
 by an overlay — do not extend the centred scan into the primary path.
 
+Two things learned on real screens, both covered by `vision/BoardGridTest`:
+
+- **chess.com fills the width**, so the first and last grid lines sit exactly on the screen edge,
+  where there is no colour step. The projection therefore includes row/column 0 and the last one, a
+  fitted lattice may span six to eight cells between two peaks, and a lattice that would end outside
+  the image is rejected. Without this the detector found only seven of nine lines and returned null.
+- **Piece colour is compared to the board's mid-tone**, not to the square under the piece: a white
+  piece on a light square is darker than the square and used to flip colour on every other column.
+  Only pixels that differ from the square count as the piece, so the square does not wash the colour
+  out. Piece *type* still comes from the shape of that blob: flat 2D sets work, heavily shaded 3D art
+  does not, and an invalid position is rejected (logged, see below) rather than played.
+
+`AnalysisCoordinator` and `BoardRecognizer` log one line per frame under the `ChessBOT` tag (`grid=…`,
+`fen=…`, `turn=… move=…`). Keep those logs: they are the only way to diagnose recognition on a device
+that is not on the desk.
+
 `app/src/androidTest/.../BoardPipelineTest` covers capture → recognition → move on a rendered board
 that is deliberately not centred. It needs a device or emulator:
 
@@ -128,6 +160,29 @@ adb shell am instrument -w com.piboh.chessbot.test/androidx.test.runner.AndroidJ
 ```
 
 Both must pass. A UI change you did not run on a device is not verified: say so.
+
+### Verifying on a real phone
+
+The app talks to the outside world through three system gates that a fresh install does not have.
+When installing through adb, these are the equivalents of what the UI asks the user for (the same
+steps, with the screenshots-free explanation users get, are in the
+[adb guide](docs/adb.md#permissions)):
+
+```bash
+adb shell cmd appops set com.piboh.chessbot ACCESS_RESTRICTED_SETTINGS allow   # Android 13+: side-loaded accessibility
+adb shell settings put secure enabled_accessibility_services com.piboh.chessbot/com.piboh.chessbot.accessibility.ChessAccessibilityService
+adb shell settings put secure accessibility_enabled 1
+```
+
+- Reinstalling disables the accessibility service: enable it again after every `adb install -r`.
+- `am force-stop` on an app whose accessibility service is enabled makes the system mark that
+  service as crashed; toggle the setting off and on to rebind.
+- Screen capture always needs the system consent dialog; tap **Start now**/**Avvia adesso**.
+- Recognition is only meaningful with a chess board on screen. Start a game, then read
+  `adb logcat -s ChessBOT` and check `grid=`, `fen=` and `turn=`; the
+  [adb guide](docs/adb.md#read-log) explains each field for users.
+- `docs/adb.md` and its thirteen translations are user-facing: keep the ten anchor ids in sync, keep
+  the commands identical across languages, and regenerate the copies in `res/raw/` when you edit one.
 
 ## Hardware-sensitive areas
 

@@ -98,4 +98,13 @@
     <string name="engine_binary_working">正在下载…</string>
     <string name="engine_binary_ready">二进制已就绪</string>
     <string name="engine_binary_failed">下载失败</string>
+    <string name="settings_open_app_info">应用信息</string>
+    <string name="settings_app_info_help">对于非应用商店安装的应用，Android 会阻止触控服务，直到你允许受限设置：应用信息、⋮ 菜单，然后“允许受限设置”。</string>
+    <string name="engine_test">测试引擎</string>
+    <string name="engine_test_running">测试中…</string>
+    <string name="engine_test_ok">引擎回应：%1$s</string>
+    <string name="engine_test_failed">没有回应。请检查 URL、模型名称以及服务器是否运行。</string>
+    <string name="home_battery">电池</string>
+    <string name="overlay_searching">正在查找棋盘</string>
+    <string name="docs_title">adb 指南</string>
 </resources>

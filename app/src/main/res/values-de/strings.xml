@@ -98,4 +98,13 @@
     <string name="engine_binary_working">Wird heruntergeladen…</string>
     <string name="engine_binary_ready">Binärdatei bereit</string>
     <string name="engine_binary_failed">Download fehlgeschlagen</string>
+    <string name="settings_open_app_info">App-Info</string>
+    <string name="settings_app_info_help">Android blockiert den Touch-Dienst von Apps, die nicht aus einem Store installiert wurden, bis du eingeschränkte Einstellungen erlaubst: App-Info, Menü ⋮, dann Eingeschränkte Einstellungen zulassen.</string>
+    <string name="engine_test">Engine testen</string>
+    <string name="engine_test_running">Teste…</string>
+    <string name="engine_test_ok">Engine antwortet: %1$s</string>
+    <string name="engine_test_failed">Keine Antwort. Prüfe URL, Modellname und ob der Server läuft.</string>
+    <string name="home_battery">Akku</string>
+    <string name="overlay_searching">Suche das Brett</string>
+    <string name="docs_title">adb-Anleitung</string>
 </resources>

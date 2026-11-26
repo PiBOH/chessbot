@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -30,9 +31,25 @@ import kotlinx.coroutines.launch
 fun EngineScreen(settings: Settings, onUpdate: (Settings) -> Unit, onBack: () -> Unit) {
     val scope = rememberCoroutineScope()
     var downloadState by remember { mutableIntStateOf(0) }
+    var probeState by remember { mutableIntStateOf(0) }
+    var probeMove by remember { mutableStateOf("") }
+
+    // The selected engine answers on the opening position, so a broken URL shows up before a game.
+    val runProbe: () -> Unit = {
+        if (probeState != 1) {
+            probeState = 1
+            scope.launch {
+                val thought = AppGraph.engine.probe(
+                    EngineConfig(settings.engineMode, settings.apiUrl, settings.apiModel, settings.apiKey),
+                )
+                probeMove = thought?.bestMove.orEmpty()
+                probeState = if (probeMove.isNotBlank()) 2 else 3
+            }
+        }
+    }
 
     ScreenScaffold(stringResource(R.string.settings_engine), onBack) {
-        GlassGroup {
+        SettingsCard {
             Row(
                 Modifier.fillMaxWidth().padding(16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -60,7 +77,7 @@ fun EngineScreen(settings: Settings, onUpdate: (Settings) -> Unit, onBack: () ->
 
         if (settings.engineMode == EngineConfig.MODE_UCI) {
             SectionLabel(stringResource(R.string.engine_binary_url))
-            GlassGroup {
+            SettingsCard {
                 Column(Modifier.padding(16.dp)) {
                     EngineField(
                         value = settings.binaryUrl,
@@ -70,7 +87,7 @@ fun EngineScreen(settings: Settings, onUpdate: (Settings) -> Unit, onBack: () ->
                     Spacer(Modifier.height(12.dp))
                     Text(
                         text = stringResource(R.string.engine_binary_download),
-                        color = Accent,
+                        color = MaterialTheme.colorScheme.primary,
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.clickable {
                             if (downloadState == 1) return@clickable
@@ -94,13 +111,15 @@ fun EngineScreen(settings: Settings, onUpdate: (Settings) -> Unit, onBack: () ->
                             color = if (downloadState == 3) ColorWarning else TextSecondary,
                         )
                     }
+                    Spacer(Modifier.height(12.dp))
+                    ProbeBlock(probeState, probeMove, runProbe)
                 }
             }
         }
 
         if (settings.engineMode == EngineConfig.MODE_API) {
             SectionLabel(stringResource(R.string.engine_api))
-            GlassGroup {
+            SettingsCard {
                 Column(Modifier.padding(16.dp)) {
                     EngineField(
                         value = settings.apiUrl,
@@ -125,10 +144,33 @@ fun EngineScreen(settings: Settings, onUpdate: (Settings) -> Unit, onBack: () ->
                         style = MaterialTheme.typography.bodySmall,
                         color = TextSecondary,
                     )
+                    Spacer(Modifier.height(12.dp))
+                    ProbeBlock(probeState, probeMove, runProbe)
                 }
             }
         }
     }
+}
+
+@Composable
+private fun ProbeBlock(state: Int, move: String, onTest: () -> Unit) {
+    Text(
+        text = stringResource(R.string.engine_test),
+        color = MaterialTheme.colorScheme.primary,
+        style = MaterialTheme.typography.titleMedium,
+        modifier = Modifier.clickable(onClick = onTest),
+    )
+    if (state == 0) return
+    Spacer(Modifier.height(8.dp))
+    Text(
+        text = when (state) {
+            2 -> stringResource(R.string.engine_test_ok, move)
+            3 -> stringResource(R.string.engine_test_failed)
+            else -> stringResource(R.string.engine_test_running)
+        },
+        style = MaterialTheme.typography.bodySmall,
+        color = if (state == 3) ColorWarning else TextSecondary,
+    )
 }
 
 @Composable

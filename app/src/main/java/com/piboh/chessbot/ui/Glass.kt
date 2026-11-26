@@ -1,11 +1,6 @@
 package com.piboh.chessbot.ui
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
@@ -22,7 +17,9 @@ import androidx.compose.ui.unit.dp
 /**
  * Liquid glass in the spirit of the PiBOH liquid glass reference: a neutral translucent pane with a
  * diffuse backdrop sheen, a bright bevel rim, a cool/warm chromatic fringe on the edge and a lift
- * shadow. Nothing is tinted blue: the pane only lets the surface behind it through.
+ * shadow.
+ *
+ * Only the floating overlay bar uses this: the app's screens are Material 3.
  */
 fun Modifier.liquidGlass(corner: Dp = 26.dp): Modifier {
     val shape = RoundedCornerShape(corner)
@@ -94,12 +91,4 @@ fun Modifier.liquidGlass(corner: Dp = 26.dp): Modifier {
                 )
             }
         }
-}
-
-@Composable
-fun GlassGroup(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Column(
-        modifier = modifier.fillMaxWidth().liquidGlass(24.dp).padding(vertical = 4.dp),
-        content = content,
-    )
 }

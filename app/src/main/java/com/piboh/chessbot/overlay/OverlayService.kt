@@ -7,6 +7,8 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.graphics.PixelFormat
+import android.graphics.Rect
+import android.os.Build
 import android.os.IBinder
 import android.provider.Settings as AndroidSettings
 import android.view.Gravity
@@ -35,6 +37,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 /** Two overlay windows: a touchable bar and a non-touchable arrow layer above the board. */
 class OverlayService : Service() {
@@ -60,6 +63,7 @@ class OverlayService : Service() {
     private lateinit var owner: OverlayOwner
     private lateinit var coordinator: AnalysisCoordinator
     private var barView: ComposeView? = null
+    private var barParams: WindowManager.LayoutParams? = null
     private var arrowLayer: ArrowLayer? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -99,29 +103,76 @@ class OverlayService : Service() {
             setViewTreeSavedStateRegistryOwner(owner)
             setContent {
                 ChessBotTheme {
-                    OverlayBar(onStop = ::stopMatch)
+                    OverlayBar(onStop = ::stopMatch, onDrag = ::dragBar, onDragEnd = ::settleBar)
                 }
             }
         }
         barView = bar
-        val barParams = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.MATCH_PARENT,
+        // Wrap content, not full width: the bar is a movable chip that never hides a whole rank.
+        val params = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT,
         ).apply {
-            gravity = Gravity.BOTTOM
-            y = (28 * resources.displayMetrics.density).toInt()
+            gravity = Gravity.TOP or Gravity.START
         }
+        barParams = params
 
         val added = runCatching {
             windowManager.addView(arrow, arrowParams)
-            windowManager.addView(bar, barParams)
+            windowManager.addView(bar, params)
         }
         if (added.isFailure) {
             stopSelf()
+            return
         }
+        bar.post(::placeBarAtBottom)
+    }
+
+    private fun screenBounds(): Rect =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            windowManager.currentWindowMetrics.bounds
+        } else {
+            Rect(0, 0, resources.displayMetrics.widthPixels, resources.displayMetrics.heightPixels)
+        }
+
+    /** Top centre: every chess app puts its primary button at the bottom, where the bar would block it. */
+    private fun placeBarAtBottom() {
+        val params = barParams ?: return
+        val view = barView ?: return
+        val bounds = screenBounds()
+        val margin = (8 * resources.displayMetrics.density).roundToInt()
+        params.x = ((bounds.width() - view.width) / 2).coerceAtLeast(0)
+        params.y = statusBarHeight() + margin
+        runCatching { windowManager.updateViewLayout(view, params) }
+    }
+
+    private fun statusBarHeight(): Int {
+        val id = resources.getIdentifier("status_bar_height", "dimen", "android")
+        return if (id > 0) resources.getDimensionPixelSize(id) else (24 * resources.displayMetrics.density).roundToInt()
+    }
+
+    /** The whole bar follows the finger; only an actual drag moves the window. */
+    private fun dragBar(dx: Float, dy: Float) {
+        val params = barParams ?: return
+        val view = barView ?: return
+        params.x += dx.roundToInt()
+        params.y += dy.roundToInt()
+        runCatching { windowManager.updateViewLayout(view, params) }
+    }
+
+    private fun settleBar() {
+        val params = barParams ?: return
+        val view = barView ?: return
+        val bounds = screenBounds()
+        params.x = params.x.coerceIn(0, (bounds.width() - view.width).coerceAtLeast(0))
+        params.y = params.y.coerceIn(
+            statusBarHeight(),
+            (bounds.height() - view.height).coerceAtLeast(statusBarHeight()),
+        )
+        runCatching { windowManager.updateViewLayout(view, params) }
     }
 
     private fun stopMatch() {
@@ -167,6 +218,7 @@ class OverlayService : Service() {
         barView?.let { runCatching { windowManager.removeView(it) } }
         arrowLayer?.let { runCatching { windowManager.removeView(it) } }
         barView = null
+        barParams = null
         arrowLayer = null
         owner.destroy()
         scope.cancel()

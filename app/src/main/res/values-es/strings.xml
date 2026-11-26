@@ -98,4 +98,13 @@
     <string name="engine_binary_working">Descargando…</string>
     <string name="engine_binary_ready">Binario listo</string>
     <string name="engine_binary_failed">Error de descarga</string>
+    <string name="settings_open_app_info">Información de la app</string>
+    <string name="settings_app_info_help">Android bloquea el servicio de toques de las apps instaladas fuera de una tienda hasta que permitas los ajustes restringidos: Información de la app, menú ⋮, luego Permitir ajustes restringidos.</string>
+    <string name="engine_test">Probar motor</string>
+    <string name="engine_test_running">Probando…</string>
+    <string name="engine_test_ok">El motor respondió: %1$s</string>
+    <string name="engine_test_failed">Sin respuesta. Revisa la URL, el nombre del modelo y que el servidor esté activo.</string>
+    <string name="home_battery">Batería</string>
+    <string name="overlay_searching">Buscando el tablero</string>
+    <string name="docs_title">Guía de adb</string>
 </resources>

@@ -1,6 +1,7 @@
 package com.piboh.chessbot.ui
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,13 +22,22 @@ import com.piboh.chessbot.BuildConfig
 import com.piboh.chessbot.R
 
 @Composable
-fun AboutScreen(onOpenRepository: () -> Unit, onOpenLicense: () -> Unit, onBack: () -> Unit) {
+fun AboutScreen(
+    onOpenRepository: () -> Unit,
+    onOpenLicense: () -> Unit,
+    onOpenDocs: () -> Unit,
+    onBack: () -> Unit,
+) {
     ScreenScaffold(stringResource(R.string.about_title), onBack) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Image(
                 painter = painterResource(R.drawable.logo),
                 contentDescription = null,
-                modifier = Modifier.size(96.dp).clip(RoundedCornerShape(26.dp)),
+                modifier = Modifier
+                    .size(96.dp)
+                    .clip(RoundedCornerShape(26.dp))
+                    // Undocumented on purpose: the guide lives behind the logo.
+                    .clickable(onClick = onOpenDocs),
             )
             Spacer(Modifier.height(14.dp))
             Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall)
@@ -39,7 +49,7 @@ fun AboutScreen(onOpenRepository: () -> Unit, onOpenLicense: () -> Unit, onBack:
             Spacer(Modifier.height(22.dp))
         }
 
-        GlassGroup {
+        SettingsCard {
             ActionRow(
                 title = stringResource(R.string.about_version),
                 value = BuildConfig.VERSION_NAME,

@@ -27,7 +27,7 @@ fun UpdatesScreen(
     onBack: () -> Unit,
 ) {
     ScreenScaffold(stringResource(R.string.updates_title), onBack) {
-        GlassGroup {
+        SettingsCard {
             Column(Modifier.fillMaxWidth().padding(16.dp)) {
                 when (state) {
                     is UpdateState.Available -> {
@@ -54,7 +54,7 @@ fun UpdatesScreen(
                         LinearProgressIndicator(
                             progress = { state.percent / 100f },
                             modifier = Modifier.fillMaxWidth(),
-                            color = Accent,
+                            color = MaterialTheme.colorScheme.primary,
                         )
                     }
 
@@ -95,7 +95,7 @@ fun UpdatesScreen(
                     Spacer(Modifier.height(12.dp))
                     Text(
                         text = action.first,
-                        color = Accent,
+                        color = MaterialTheme.colorScheme.primary,
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.clickable(onClick = action.second),
                     )

@@ -36,69 +36,98 @@ object BoardGridDetector {
     private const val MIN_CELL = 6f         // smaller cells are noise, not a usable board
     private const val MIN_LINES = 7         // of 9: a highlight can hide one or two lines
     private const val LINE_TOLERANCE = 0.30f
+    private const val EDGE_SLACK = 0.35f
 
-    private class Line(val start: Float, val step: Float)
+    internal class Line(val start: Float, val step: Float)
 
     fun detect(image: GrayImage): BoardGrid? {
         if (image.width < 64 || image.height < 64) return null
         val columns = FloatArray(image.width)
         val rows = FloatArray(image.height)
-        for (y in 1 until image.height - 1) {
-            for (x in 1 until image.width - 1) {
-                val gx = abs(image[x + 1, y] - image[x - 1, y])
-                val gy = abs(image[x, y + 1] - image[x, y - 1])
+        // The projection includes the first and last row/column: a board that fills the screen has
+        // its outer grid lines exactly on the edge, and skipping them dropped two of the nine lines.
+        for (y in 0 until image.height) {
+            val up = (y - 1).coerceAtLeast(0)
+            val down = (y + 1).coerceAtMost(image.height - 1)
+            for (x in 0 until image.width) {
+                val left = (x - 1).coerceAtLeast(0)
+                val right = (x + 1).coerceAtMost(image.width - 1)
+                val gx = abs(image[right, y] - image[left, y])
+                val gy = abs(image[x, down] - image[x, up])
                 if (gx >= EDGE_DELTA) columns[x] += gx.toFloat()
                 if (gy >= EDGE_DELTA) rows[y] += gy.toFloat()
             }
         }
         val vertical = fit(columns) ?: return null
         val horizontal = fit(rows) ?: return null
-        if (vertical.start < 0f || horizontal.start < 0f) return null
-        if (vertical.start + vertical.step * 8f > image.width + 1f) return null
-        if (horizontal.start + horizontal.step * 8f > image.height + 1f) return null
+        // A board that fills the screen puts its outer lines on the edge, where the fitted start can
+        // land a pixel outside the image.
+        val slackX = vertical.step * EDGE_SLACK
+        val slackY = horizontal.step * EDGE_SLACK
+        if (vertical.start < -slackX || vertical.start + vertical.step * 8f > image.width + slackX) return null
+        if (horizontal.start < -slackY || horizontal.start + horizontal.step * 8f > image.height + slackY) return null
         val aspect = vertical.step / horizontal.step
         if (aspect < 0.72f || aspect > 1.39f) return null
-        return BoardGrid(vertical.start, horizontal.start, vertical.step, horizontal.step)
+        return BoardGrid(
+            left = vertical.start.coerceAtLeast(0f),
+            top = horizontal.start.coerceAtLeast(0f),
+            cellX = vertical.step,
+            cellY = horizontal.step,
+        )
     }
 
     /** Best pair of peaks that supports nine evenly spaced lines. */
-    private fun fit(profile: FloatArray): Line? {
+    internal fun fit(profile: FloatArray): Line? {
         val peaks = peaks(profile)
         val count = peaks.size
         if (count < MIN_LINES) return null
         val minSpan = (profile.size * MIN_SPAN).toInt()
         var best: Line? = null
-        var bestScore = 0f
+        var bestMatched = 0
+        var bestStep = Float.MAX_VALUE
         for (a in 0 until count - 1) {
             for (b in a + 1 until count) {
                 val span = peaks[b] - peaks[a]
                 if (span < minSpan) continue
-                val step = span / 8f
-                if (step < MIN_CELL) continue
-                var matched = 0
-                var sumK = 0f
-                var sumPos = 0f
-                var sumKK = 0f
-                var sumKP = 0f
-                for (k in 0..8) {
-                    val index = nearest(peaks, peaks[a] + k * step, step * LINE_TOLERANCE)
-                    if (index < 0) continue
-                    matched++
-                    sumK += k
-                    sumPos += peaks[index].toFloat()
-                    sumKK += (k * k).toFloat()
-                    sumKP += k * peaks[index].toFloat()
-                }
-                if (matched < MIN_LINES) continue
-                val n = matched.toFloat()
-                val denominator = n * sumKK - sumK * sumK
-                if (denominator <= 0f) continue
-                val slope = (n * sumKP - sumK * sumPos) / denominator
-                if (slope < MIN_CELL) continue
-                val score = matched / 9f * (span.toFloat() / profile.size)
-                if (score > bestScore) {
-                    bestScore = score
-                    best = Line(start = (sumPos - slope * sumK) / n, step = slope)
+                // The outermost lines can sit exactly on the screen edge, where there is no colour
+                // step to detect, so a pair of peaks may span six, seven or eight cells.
+                for (gap in MIN_LINES - 1..8) {
+                    val step = span.toFloat() / gap
+                    if (step < MIN_CELL) continue
+                    val tolerance = step * LINE_TOLERANCE
+                    for (anchor in 0..(8 - gap)) {
+                        var matched = 0
+                        var sumK = 0f
+                        var sumPos = 0f
+                        var sumKK = 0f
+                        var sumKP = 0f
+                        for (k in 0..8) {
+                            val index = nearest(peaks, peaks[a] + (k - anchor) * step, tolerance)
+                            if (index < 0) continue
+                            matched++
+                            sumK += k
+                            sumPos += peaks[index].toFloat()
+                            sumKK += (k * k).toFloat()
+                            sumKP += k * peaks[index].toFloat()
+                        }
+                        if (matched < MIN_LINES) continue
+                        val n = matched.toFloat()
+                        val denominator = n * sumKK - sumK * sumK
+                        if (denominator <= 0f) continue
+                        val slope = (n * sumKP - sumK * sumPos) / denominator
+                        if (slope < MIN_CELL) continue
+                        val start = (sumPos - slope * sumK) / n
+                        // A lattice that runs off the image cannot be the eight-by-eight grid.
+                        val slack = slope * EDGE_SLACK
+                        if (start < -slack || start + slope * 8f > profile.size + slack) continue
+                        // Matched lines decide; a wider lattice can match as many lines by skipping
+                        // every other one, so between equal candidates the denser grid wins.
+                        if (matched > bestMatched || (matched == bestMatched && slope < bestStep)) {
+                            bestMatched = matched
+                            bestStep = slope
+                            best = Line(start = start, step = slope)
+                        }
+                    }
                 }
             }
         }
@@ -106,16 +135,18 @@ object BoardGridDetector {
     }
 
     /** Local maxima above [EDGE_RATIO] of the strongest one, merged when closer than 1/64 of the axis. */
-    private fun peaks(profile: FloatArray): IntArray {
+    internal fun peaks(profile: FloatArray): IntArray {
         var max = 0f
         for (value in profile) if (value > max) max = value
         if (max <= 0f) return IntArray(0)
         val threshold = max * EDGE_RATIO
         val radius = (profile.size / 64).coerceAtLeast(1)
         val found = ArrayList<Int>()
-        for (i in 1 until profile.size - 1) {
+        for (i in 0 until profile.size) {
             val value = profile[i]
-            if (value < threshold || value < profile[i - 1] || value < profile[i + 1]) continue
+            val before = if (i > 0) profile[i - 1] else -1f
+            val after = if (i < profile.size - 1) profile[i + 1] else -1f
+            if (value < threshold || value < before || value < after) continue
             val last = found.lastOrNull()
             if (last != null && i - last <= radius) {
                 if (value > profile[last]) found[found.size - 1] = i

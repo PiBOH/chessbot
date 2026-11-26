@@ -36,7 +36,7 @@ import kotlin.math.roundToInt
 @Composable
 fun OverlaySettingsScreen(settings: Settings, onUpdate: (Settings) -> Unit, onBack: () -> Unit) {
     ScreenScaffold(stringResource(R.string.overlay_title), onBack) {
-        GlassGroup {
+        SettingsCard {
             ToggleRow(
                 title = stringResource(R.string.overlay_auto_move),
                 description = stringResource(R.string.overlay_auto_move_desc),
@@ -69,11 +69,12 @@ fun GameSettingsScreen(
     onUpdate: (Settings) -> Unit,
     onEnableAccessibility: () -> Unit,
     onEnableOverlay: () -> Unit,
+    onOpenAppInfo: () -> Unit,
     onBack: () -> Unit,
 ) {
     ScreenScaffold(stringResource(R.string.settings_title), onBack) {
         SectionLabel(stringResource(R.string.settings_player_color))
-        GlassGroup {
+        SettingsCard {
             Row(
                 Modifier.fillMaxWidth().padding(16.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -94,18 +95,18 @@ fun GameSettingsScreen(
         }
 
         SectionLabel(stringResource(R.string.settings_depth))
-        GlassGroup {
+        SettingsCard {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(stringResource(R.string.settings_depth), style = MaterialTheme.typography.titleMedium)
-                    Text("${settings.depth}", style = MaterialTheme.typography.titleMedium, color = Accent)
+                    Text("${settings.depth}", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                 }
                 Slider(
                     value = settings.depth.toFloat(),
                     onValueChange = { onUpdate(settings.copy(depth = it.roundToInt())) },
                     valueRange = 4f..24f,
                     steps = 19,
-                    colors = SliderDefaults.colors(thumbColor = Accent, activeTrackColor = Accent),
+                    colors = SliderDefaults.colors(),
                 )
                 Text(
                     stringResource(R.string.settings_depth_desc),
@@ -116,7 +117,7 @@ fun GameSettingsScreen(
         }
 
         SectionLabel(stringResource(R.string.settings_engine))
-        GlassGroup {
+        SettingsCard {
             Row(
                 Modifier.fillMaxWidth().padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -137,7 +138,7 @@ fun GameSettingsScreen(
         }
 
         SectionLabel(stringResource(R.string.settings_permissions))
-        GlassGroup {
+        SettingsCard {
             ActionRow(
                 title = stringResource(R.string.settings_open_accessibility),
                 description = stringResource(R.string.settings_accessibility_help),
@@ -150,6 +151,13 @@ fun GameSettingsScreen(
                 value = if (permissions.overlay) stringResource(R.string.status_ready) else stringResource(R.string.status_missing),
                 onClick = onEnableOverlay,
             )
+            RowDivider()
+            // Android only offers "allow restricted settings" on the app info page of a sideloaded app.
+            ActionRow(
+                title = stringResource(R.string.settings_open_app_info),
+                description = stringResource(R.string.settings_app_info_help),
+                onClick = onOpenAppInfo,
+            )
         }
     }
 }
@@ -157,7 +165,7 @@ fun GameSettingsScreen(
 @Composable
 fun ActivationScreen(onOpenAssistant: () -> Unit, onBack: () -> Unit) {
     ScreenScaffold(stringResource(R.string.activation_title), onBack) {
-        GlassGroup {
+        SettingsCard {
             Column(Modifier.padding(16.dp)) {
                 Text(stringResource(R.string.activation_debounce), style = MaterialTheme.typography.titleMedium)
                 Text(
@@ -178,7 +186,7 @@ fun ActivationScreen(onOpenAssistant: () -> Unit, onBack: () -> Unit) {
                 Text(
                     stringResource(R.string.activation_open),
                     style = MaterialTheme.typography.titleMedium,
-                    color = Accent,
+                    color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.clickable(onClick = onOpenAssistant),
                 )
             }
@@ -199,7 +207,7 @@ fun ActivationScreen(onOpenAssistant: () -> Unit, onBack: () -> Unit) {
 fun LanguageScreen(onBack: () -> Unit) {
     val current = AppCompatDelegate.getApplicationLocales().toLanguageTags()
     ScreenScaffold(stringResource(R.string.language_title), onBack) {
-        GlassGroup {
+        SettingsCard {
             LanguageRow(stringResource(R.string.language_system), current.isEmpty()) {
                 AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
             }
@@ -227,25 +235,8 @@ private fun LanguageRow(label: String, selected: Boolean, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(label, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-        if (selected) Icon(Icons.Filled.Check, contentDescription = null, tint = Accent)
+        if (selected) Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
     }
 }
 
-@Composable
-fun ChoiceChip(text: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Row(
-        modifier = modifier
-            .clip(RoundedCornerShape(16.dp))
-            .background(if (selected) Accent.copy(alpha = 0.16f) else Color.Transparent)
-            .clickable(onClick = onClick)
-            .padding(vertical = 12.dp, horizontal = 10.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text,
-            style = MaterialTheme.typography.titleMedium,
-            color = if (selected) Accent else TextSecondary,
-        )
-    }
-}
+

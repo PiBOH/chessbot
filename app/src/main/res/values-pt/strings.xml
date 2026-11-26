@@ -98,4 +98,13 @@
     <string name="engine_binary_working">A transferir…</string>
     <string name="engine_binary_ready">Binário pronto</string>
     <string name="engine_binary_failed">Transferência falhou</string>
+    <string name="settings_open_app_info">Informações do app</string>
+    <string name="settings_app_info_help">O Android bloqueia o serviço de toque de apps instalados fora de uma loja até você permitir configurações restritas: Informações do app, menu ⋮, depois Permitir configurações restritas.</string>
+    <string name="engine_test">Testar motor</string>
+    <string name="engine_test_running">Testando…</string>
+    <string name="engine_test_ok">O motor respondeu: %1$s</string>
+    <string name="engine_test_failed">Sem resposta. Verifique o URL, o nome do modelo e se o servidor está ativo.</string>
+    <string name="home_battery">Bateria</string>
+    <string name="overlay_searching">Procurando o tabuleiro</string>
+    <string name="docs_title">Guia do adb</string>
 </resources>

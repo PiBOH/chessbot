@@ -98,4 +98,13 @@
     <string name="engine_binary_working">Download in corso…</string>
     <string name="engine_binary_ready">Binario pronto</string>
     <string name="engine_binary_failed">Download non riuscito</string>
+    <string name="settings_open_app_info">Info app</string>
+    <string name="settings_app_info_help">Android blocca il servizio tocchi delle app installate fuori dallo store finché non consenti le impostazioni con restrizioni: Info app, menu ⋮, poi Consenti impostazioni con restrizioni.</string>
+    <string name="engine_test">Prova il motore</string>
+    <string name="engine_test_running">Provo…</string>
+    <string name="engine_test_ok">Il motore ha risposto: %1$s</string>
+    <string name="engine_test_failed">Nessuna risposta. Controlla URL, nome del modello e che il server sia attivo.</string>
+    <string name="home_battery">Batteria</string>
+    <string name="overlay_searching">Cerco la scacchiera</string>
+    <string name="docs_title">Guida adb</string>
 </resources>

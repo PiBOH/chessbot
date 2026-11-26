@@ -98,4 +98,13 @@
     <string name="engine_binary_working">İndiriliyor…</string>
     <string name="engine_binary_ready">İkili dosya hazır</string>
     <string name="engine_binary_failed">İndirme başarısız</string>
+    <string name="settings_open_app_info">Uygulama bilgisi</string>
+    <string name="settings_app_info_help">Android, mağaza dışından yüklenen uygulamaların dokunma hizmetini kısıtlı ayarlara izin verene kadar engeller: Uygulama bilgisi, ⋮ menüsü, ardından Kısıtlı ayarlara izin ver.</string>
+    <string name="engine_test">Motoru test et</string>
+    <string name="engine_test_running">Test ediliyor…</string>
+    <string name="engine_test_ok">Motor yanıtladı: %1$s</string>
+    <string name="engine_test_failed">Yanıt yok. URL’yi, model adını ve sunucunun çalıştığını kontrol edin.</string>
+    <string name="home_battery">Pil</string>
+    <string name="overlay_searching">Tahta aranıyor</string>
+    <string name="docs_title">adb kılavuzu</string>
 </resources>

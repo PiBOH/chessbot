@@ -4,6 +4,41 @@ Technical tracking for development builds. Keep entries short: what changed and 
 
 ## [Unreleased]
 
+### Vision
+
+- `BoardGridDetector`: the projection now includes the first and last row/column (a board can sit on the
+  screen edge, where there is no colour step), a lattice may span six to eight cells between two peaks,
+  lattices that would end outside the image are rejected and the winner is chosen by matched cells
+  first, then by the smaller step. Without this chess.com’s full-width board produced seven of nine
+  lines and `grid=null`.
+- `BoardRecognizer.classifyCell`: piece colour is measured against the board mid-tone, and the mean is
+  taken only over pixels that deviate from the square, so the empty square does not wash out the piece.
+- `vision/BoardGridTest` replaces the throwaway probe: edge-to-edge board, side-touching board, boardless
+  frame.
+- `AnalysisCoordinator`/`BoardRecognizer` log one line per frame (`grid=`, `fen=`, `turn=`, `move=`) under
+  the `ChessBOT` tag.
+
+### UI
+
+- `ChessBotTheme` uses `dynamicLightColorScheme`/`dynamicDarkColorScheme` on API 31+ and the baseline
+  schemes below it; `TextPrimary`/`TextSecondary`/`TextTertiary` now map to `colorScheme` values.
+  `Accent`/`Mint` remain constants for the overlay only.
+- `ui/Components.kt` rewrites the screens’ primitives on Material 3: `Scaffold` + `TopAppBar`,
+  `Card(surfaceContainer, extraLarge)`, `HorizontalDivider`, `FilterChip`, M3 `Switch`/`Slider`/`Button`.
+  `GlassGroup` is gone; `ui/Glass.kt` keeps `liquidGlass` for `OverlayService` alone.
+- `App.kt` renders a `Surface(colorScheme.background)` instead of the studio gradient;
+  `MainActivity` uses `enableEdgeToEdge()` so the bar icons follow the theme, and the window background
+  is `?android:colorBackground`.
+- `DocsScreen` reads `res/raw/adb_<language>.md`, chosen from `AppCompatDelegate.getApplicationLocales()`
+  and falling back to English, and renders a Markdown subset (titles, sections, fenced code). It is
+  reachable only by tapping the logo in `AboutScreen`.
+
+### Docs
+
+- `docs/adb*.md`, one per locale, share the same ten anchors (`need`, `install-adb`, `usb-debug`,
+  `check`, `install-app`, `permissions`, `start-match`, `read-log`, `problems`, `cleanup`), so any
+  document can link a specific step and keep the language of its own page.
+
 ## [0.2.0-nightly] - 2026-11-26
 
 ### Engine

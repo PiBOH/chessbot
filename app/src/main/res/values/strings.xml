@@ -98,4 +98,13 @@
     <string name="updates_install">Install download</string>
     <string name="updates_downloading">Downloading %1$d%%</string>
     <string name="updates_error">Could not check for updates.</string>
+    <string name="settings_open_app_info">App info</string>
+    <string name="settings_app_info_help">Android blocks the touch service of apps installed outside a store until you allow restricted settings: App info, the ⋮ menu, then Allow restricted settings.</string>
+    <string name="engine_test">Test engine</string>
+    <string name="engine_test_running">Testing…</string>
+    <string name="engine_test_ok">Engine replied: %1$s</string>
+    <string name="engine_test_failed">No reply. Check the URL, the model name and that the server is running.</string>
+    <string name="home_battery">Battery</string>
+    <string name="overlay_searching">Looking for the board</string>
+    <string name="docs_title">adb guide</string>
 </resources>

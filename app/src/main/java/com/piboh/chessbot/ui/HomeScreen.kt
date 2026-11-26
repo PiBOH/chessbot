@@ -12,13 +12,20 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Bolt
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -34,6 +41,7 @@ fun HomeScreen(
     onEnableCapture: () -> Unit,
     onEnableAccessibility: () -> Unit,
     onEnableOverlay: () -> Unit,
+    onEnableBattery: () -> Unit,
 ) {
     Column(
         Modifier
@@ -72,7 +80,7 @@ fun HomeScreen(
         )
 
         SectionLabel(stringResource(R.string.home_status))
-        GlassGroup {
+        SettingsCard {
             StatusRow(
                 title = stringResource(R.string.home_projection),
                 value = statusText(permissions.capture),
@@ -96,23 +104,31 @@ fun HomeScreen(
                 actionLabel = if (permissions.overlay) null else stringResource(R.string.common_enable),
                 onAction = onEnableOverlay,
             )
+            RowDivider()
+            StatusRow(
+                title = stringResource(R.string.home_battery),
+                value = statusText(permissions.battery),
+                active = permissions.battery,
+                actionLabel = if (permissions.battery) null else stringResource(R.string.common_enable),
+                onAction = onEnableBattery,
+            )
         }
 
         SectionLabel(stringResource(R.string.app_name))
-        GlassGroup {
-            CategoryRow("◈", Accent, stringResource(R.string.category_overlay), onClick = { onNavigate(Screen.Overlay) })
+        SettingsCard {
+            CategoryRow(Icons.Outlined.Layers, MaterialTheme.colorScheme.primary, stringResource(R.string.category_overlay), onClick = { onNavigate(Screen.Overlay) })
             RowDivider()
-            CategoryRow("⚙", Mint, stringResource(R.string.category_settings), onClick = { onNavigate(Screen.Game) })
+            CategoryRow(Icons.Outlined.Settings, MaterialTheme.colorScheme.secondary, stringResource(R.string.category_settings), onClick = { onNavigate(Screen.Game) })
             RowDivider()
-            CategoryRow("♜", Color(0xFF9AE6B4), stringResource(R.string.settings_engine), onClick = { onNavigate(Screen.Engine) })
+            CategoryRow(Icons.Outlined.Memory, MaterialTheme.colorScheme.tertiary, stringResource(R.string.settings_engine), onClick = { onNavigate(Screen.Engine) })
             RowDivider()
-            CategoryRow("⚡", Color(0xFFF5B26B), stringResource(R.string.category_activation), onClick = { onNavigate(Screen.Activation) })
+            CategoryRow(Icons.Outlined.Bolt, MaterialTheme.colorScheme.primary, stringResource(R.string.category_activation), onClick = { onNavigate(Screen.Activation) })
             RowDivider()
-            CategoryRow("A", Color(0xFF7FB2FF), stringResource(R.string.category_language), onClick = { onNavigate(Screen.Language) })
+            CategoryRow(Icons.Outlined.Translate, MaterialTheme.colorScheme.secondary, stringResource(R.string.category_language), onClick = { onNavigate(Screen.Language) })
             RowDivider()
-            CategoryRow("↻", Color(0xFFF58BA8), stringResource(R.string.category_updates), onClick = { onNavigate(Screen.Updates) })
+            CategoryRow(Icons.Outlined.Refresh, MaterialTheme.colorScheme.tertiary, stringResource(R.string.category_updates), onClick = { onNavigate(Screen.Updates) })
             RowDivider()
-            CategoryRow("i", Color(0xFFB6B6C8), stringResource(R.string.category_about), onClick = { onNavigate(Screen.About) })
+            CategoryRow(Icons.Outlined.Info, MaterialTheme.colorScheme.onSurfaceVariant, stringResource(R.string.category_about), onClick = { onNavigate(Screen.About) })
         }
         Spacer(Modifier.height(40.dp))
     }

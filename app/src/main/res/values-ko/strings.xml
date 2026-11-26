@@ -98,4 +98,13 @@
     <string name="engine_binary_working">다운로드 중…</string>
     <string name="engine_binary_ready">바이너리 준비됨</string>
     <string name="engine_binary_failed">다운로드 실패</string>
+    <string name="settings_open_app_info">앱 정보</string>
+    <string name="settings_app_info_help">스토어 외부에서 설치한 앱은 제한된 설정을 허용할 때까지 Android가 터치 서비스를 차단합니다: 앱 정보, ⋮ 메뉴, 제한된 설정 허용.</string>
+    <string name="engine_test">엔진 테스트</string>
+    <string name="engine_test_running">테스트 중…</string>
+    <string name="engine_test_ok">엔진 응답: %1$s</string>
+    <string name="engine_test_failed">응답이 없습니다. URL, 모델 이름, 서버 실행 여부를 확인하세요.</string>
+    <string name="home_battery">배터리</string>
+    <string name="overlay_searching">보드를 찾는 중</string>
+    <string name="docs_title">adb 안내</string>
 </resources>

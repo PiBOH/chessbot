@@ -98,4 +98,13 @@
     <string name="engine_binary_working">Pobieranie…</string>
     <string name="engine_binary_ready">Plik gotowy</string>
     <string name="engine_binary_failed">Pobieranie nie powiodło się</string>
+    <string name="settings_open_app_info">Informacje o aplikacji</string>
+    <string name="settings_app_info_help">Android blokuje usługę dotyku aplikacji spoza sklepu, dopóki nie zezwolisz na ograniczone ustawienia: Informacje o aplikacji, menu ⋮, następnie Zezwól na ograniczone ustawienia.</string>
+    <string name="engine_test">Testuj silnik</string>
+    <string name="engine_test_running">Testowanie…</string>
+    <string name="engine_test_ok">Silnik odpowiedział: %1$s</string>
+    <string name="engine_test_failed">Brak odpowiedzi. Sprawdź URL, nazwę modelu i czy serwer działa.</string>
+    <string name="home_battery">Bateria</string>
+    <string name="overlay_searching">Szukam szachownicy</string>
+    <string name="docs_title">Przewodnik adb</string>
 </resources>
